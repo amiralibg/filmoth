@@ -1,0 +1,62 @@
+[
+ {
+  "id": "wake",
+  "name": "Wake",
+  "host": "wake.amiralibg.xyz",
+  "shape": "wide",
+  "style": "Blockbuster",
+  "seconds": 26,
+  "accent": "#2a44f0",
+  "on": "#ffffff"
+ },
+ {
+  "id": "bun",
+  "name": "Bun",
+  "host": "bun.sh",
+  "shape": "wide",
+  "style": "Comic",
+  "seconds": 26,
+  "accent": "#ff1f8f",
+  "on": "#ffffff"
+ },
+ {
+  "id": "unstream",
+  "name": "Unstream",
+  "host": "unstream.amiralibg.xyz",
+  "shape": "tall",
+  "style": "Blockbuster",
+  "seconds": 21,
+  "accent": "#4f7f06",
+  "on": "#ffffff"
+ },
+ {
+  "id": "pofaki",
+  "name": "Pofaki",
+  "host": "pofaki.amiralibg.xyz",
+  "shape": "wide",
+  "style": "Blockbuster",
+  "seconds": 25,
+  "accent": "#e8312a",
+  "on": "#ffffff"
+ },
+ {
+  "id": "ghostty",
+  "name": "Ghostty",
+  "host": "ghostty.org",
+  "shape": "wide",
+  "style": "Midnight",
+  "seconds": 22,
+  "accent": "#3551f3",
+  "on": "#ffffff"
+ },
+ {
+  "id": "wake-quiet",
+  "name": "Wake again",
+  "host": "wake.amiralibg.xyz",
+  "shape": "square",
+  "style": "Quiet",
+  "seconds": 31,
+  "accent": "#2a44f0",
+  "on": "#ffffff"
+ }
+]

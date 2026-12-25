@@ -1,0 +1,23 @@
+*{margin:0;box-sizing:border-box}
+html,body{background:#000;overflow:hidden}
+#stage{position:absolute;left:0;top:0;overflow:hidden;transform-origin:0 0;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+.sc{position:absolute;inset:0;overflow:hidden;visibility:hidden}
+.sc.on{visibility:visible}
+.fill{position:absolute;inset:0}
+.persp{position:absolute;inset:0;perspective:2400px;transform-style:flat}
+.head{text-wrap:balance;white-space:pre-wrap;overflow-wrap:break-word}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding:.12em .07em .2em .02em;margin:-.12em -.07em -.2em -.02em}
+.w>i{display:inline-block;font-style:inherit;will-change:transform}
+.win{position:absolute;left:50%;top:50%;transform-origin:0 0;overflow:hidden;will-change:transform}
+.bar{position:relative;height:44px;display:flex;align-items:center;justify-content:center;font:500 15px/1 ui-sans-serif,system-ui,sans-serif}
+.bar u{position:absolute;left:18px;top:16px;width:12px;height:12px;border-radius:50%;background:currentColor;opacity:.22;box-shadow:20px 0 currentColor,40px 0 currentColor}
+.bar span{padding:7px 60px;border-radius:8px;direction:ltr}
+.page{position:relative;width:1440px;height:900px;overflow:hidden}
+.page>img,.page>canvas,.pic img,.pic canvas,.phone img,.phone canvas{position:absolute;display:block}
+.page>img,.page>canvas{left:0;top:0;width:1440px;height:900px}
+.pic{position:absolute;overflow:hidden;will-change:transform}
+.phone{position:absolute;background:#0b0b0d;will-change:transform}
+.cur{position:absolute;left:0;top:0;width:34px;height:44px;transform-origin:4px 3px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
+.cap{position:absolute}
+.credit{position:absolute;display:flex;align-items:center;gap:.5em;font:600 24px/1 ui-sans-serif,system-ui,sans-serif;direction:ltr;opacity:.72}
+.credit svg{height:1.5em;width:auto}

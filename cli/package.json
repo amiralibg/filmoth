@@ -1,0 +1,46 @@
+{
+  "name": "filmoth",
+  "version": "0.1.0",
+  "description": "Give it a link, get a launch film. Films a website in its own fonts, colours and words, on your own computer.",
+  "type": "module",
+  "bin": {
+    "filmoth": "bin/filmoth.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "stage",
+    "studio"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/",
+    "prepublishOnly": "node --test test/"
+  },
+  "keywords": [
+    "launch video",
+    "product video",
+    "demo video",
+    "website to video",
+    "mp4",
+    "screen recording",
+    "cli"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "mediabunny": "^1.66.8",
+    "playwright-core": "^1.66.1"
+  },
+  "homepage": "https://github.com/amiralibg/filmoth#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/amiralibg/filmoth.git",
+    "directory": "cli"
+  },
+  "bugs": {
+    "url": "https://github.com/amiralibg/filmoth/issues"
+  },
+  "author": "Amirali (https://amiralibg.xyz)"
+}

@@ -1,0 +1,1 @@
+import fs from 'node:fs/promises'; import { score, wav } from '../src/score.js'; const f = JSON.parse(await fs.readFile('/tmp/fm-films/filmoth/wake.amiralibg.xyz/film.json')); for (const m of ['day', 'night', 'toy', 'soft']) { f.music = m; await fs.writeFile(`/tmp/ct/${m}.wav`, wav(score(f))); }

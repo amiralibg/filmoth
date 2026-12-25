@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><title>filmoth stage</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/stage/stage.css"><div id="stage"></div>
+<script type="module">
+import { build } from '/stage/stage.js'; import { restyle } from '/stage/styles.js';
+const film = await (await fetch('/film/film.json')).json(); const q = new URLSearchParams(location.search); if (q.get('format')) film.format = q.get('format');
+if (q.get('style')) restyle(film, q.get('style'));
+window.stage = await build(film, { base: '/film/' }); window.at = async (t) => { await stage.at(t); }; window.ready = true;
+</script>

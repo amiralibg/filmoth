@@ -1,0 +1,1 @@
+import { render } from '../src/render.js'; const [, , dir, out, format, fps] = process.argv; const t = Date.now(); const r = await render(dir, out, { format, fps: fps && +fps }); console.log(JSON.stringify(r), ((Date.now() - t) / 1000).toFixed(0) + 's');

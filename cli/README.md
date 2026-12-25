@@ -1,0 +1,44 @@
+# Filmoth
+
+**Your website, now a major motion picture.**
+
+    npx filmoth yoursite.com
+
+![A browser window with an address bar. A fluffy moth sits on it while a launch film plays underneath.](https://raw.githubusercontent.com/amiralibg/filmoth/main/docs/page.webp)
+
+Otto, a moth, opens your site in Chrome on your computer and cuts a launch film in your own fonts, colours and words. It has music, runs at 60 frames a second and takes two or three minutes to make. There is no account and nothing is uploaded.
+
+You need Node 20 and Google Chrome. If ffmpeg is installed he uses it.
+
+## The cutting room
+
+When the filming is done, an editor opens in your browser. Switch the style, change the words, drag scenes around, swap the colours or the music, then save an MP4.
+
+![The cutting room: styles on the left, the film in the middle, a timeline below](https://raw.githubusercontent.com/amiralibg/filmoth/main/docs/app.webp)
+
+## Four styles
+
+Blockbuster, Quiet, Comic and Midnight, from the same footage.
+
+![One site in four styles](https://raw.githubusercontent.com/amiralibg/filmoth/main/docs/styles.webp)
+
+## Commands
+
+    filmoth yoursite.com                      film it, then open the cutting room
+    filmoth yoursite.com --style comic        blockbuster, quiet, comic, midnight or all
+    filmoth yoursite.com --quick              straight to an MP4
+    filmoth yoursite.com --quick --format all wide, tall and square
+    filmoth localhost:3000                    works on a site that is not live yet
+    filmoth render filmoth/yoursite.com       render again after editing film.json
+    filmoth --help                            everything else
+
+## Good to know
+
+- He never submits a form. He closes the cookie box, scrolls, hovers over your main button and may type an example in a search field.
+- The music is computed for each site from arithmetic, so there are no samples to license.
+- The words are set in your site's own font. Check that your font licence covers video.
+- He cannot film pages behind a login or sites that turn robots away. A page with no headline and no pictures makes a dull film.
+- The last card says "made with filmoth" in small letters. `--no-credit` removes it.
+- Tested on macOS. Windows and Linux should work and need testers.
+
+Source and issues: [github.com/amiralibg/filmoth](https://github.com/amiralibg/filmoth). MIT.

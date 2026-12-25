@@ -1,0 +1,3 @@
+import { openBrowser } from '../src/browser.js'; import { serve } from '../src/server.js';
+const s = await serve(process.argv[2]), b = await openBrowser(), p = await b.newPage({ viewport: { width: 1920, height: 1080 } }); await p.goto(s.url + '/stage/index.html'); await p.waitForFunction(() => window.ready); await p.evaluate(() => at(1.5));
+console.log(await p.evaluate(() => { const e = document.querySelector('.head'), r = []; for (const z of [100, 200, 300, 384]) { e.style.fontSize = z + 'px'; r.push([z, e.offsetHeight, e.offsetWidth, e.scrollWidth, getComputedStyle(e).lineHeight]); } return JSON.stringify(r) + getComputedStyle(e).fontFamily + document.fonts.check('40px "Instrument Serif"'); })); await b.close(); s.close();

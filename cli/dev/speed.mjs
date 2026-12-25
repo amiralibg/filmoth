@@ -1,0 +1,5 @@
+import { openBrowser } from '../src/browser.js'; import { serve } from '../src/server.js';
+const [, , dir, format] = process.argv; const s = await serve(dir), b = await openBrowser(['--disable-frame-rate-limit', '--disable-gpu-vsync']); const size = { wide: [1920, 1080], tall: [1080, 1920] }[format];
+const p = await (await b.newContext({ viewport: { width: size[0], height: size[1] } })).newPage(); await p.goto(`${s.url}/stage/index.html?format=${format}`); await p.waitForFunction(() => window.ready); const cdp = await p.context().newCDPSession(p);
+for (const [type, st, len] of await p.evaluate(() => stage.scenes.map((s) => [s.type, s.start, s.len]))) { let a = 0, c = 0, n = 0; for (let t = st; t < st + len; t += 1 / 60) { let q = performance.now(); await p.evaluate((t) => at(t), t); a += performance.now() - q; q = performance.now(); await p.evaluate(() => new Promise((r) => requestAnimationFrame(() => r()))); await cdp.send('Page.captureScreenshot', { format: 'jpeg', quality: 94, optimizeForSpeed: true }); c += performance.now() - q; n++; } console.log(type.padEnd(10), 'at', (a / n).toFixed(1), 'shot', (c / n).toFixed(1)); }
+await b.close(); s.close();

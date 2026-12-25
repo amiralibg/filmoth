@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Filmoth: your website, now a major motion picture</title>
+<meta name="description" content="Give a moth a link and get a launch video in your site's own fonts, colours and words. Free, no account. It runs on your own computer.">
+<link rel="canonical" href="%VITE_SITE_URL%/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Filmoth">
+<meta property="og:title" content="Your website, now a major motion picture">
+<meta property="og:description" content="Give a moth a link and get a launch video in your site's own fonts, colours and words. Free.">
+<meta property="og:url" content="%VITE_SITE_URL%/">
+<meta property="og:image" content="%VITE_SITE_URL%/img/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Otto, a fluffy moth with film reels on his wings, sitting on a browser window that is playing a film.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Your website, now a major motion picture">
+<meta name="twitter:description" content="Give a moth a link and get a launch video in your site's own fonts, colours and words. Free.">
+<meta name="twitter:image" content="%VITE_SITE_URL%/img/share.jpg">
+<meta name="theme-color" content="#f3f4f7">
+<link rel="icon" href="/img/icon.png" type="image/png"><link rel="apple-touch-icon" href="/img/touch.png">
+<link rel="preload" href="/fonts/funnel-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<a class="skip" href="#url">Skip to the address bar</a>
+<header class="top">
+  <a class="logo" href="#top"><img src="/img/icon.png" width="36" height="36" alt="">Filmoth</a>
+  <nav aria-label="Page"><a href="#styles">Styles</a><a href="#how">How it works</a><a href="#rules">Questions</a><a href="https://github.com/amiralibg/filmoth">GitHub</a><button id="lights" type="button" role="switch" aria-checked="false"><i aria-hidden="true"></i>Lights off</button></nav>
+</header>
+
+<main id="top">
+<section class="hero" id="hero" data-scene="hero">
+  <h1>Your website, now a major motion picture</h1>
+  <div class="set">
+    <div class="winbox"><canvas class="spill" id="spill" width="32" height="18" aria-hidden="true"></canvas>
+      <div class="win" id="win">
+        <form class="bar" id="bar" novalidate>
+          <div class="side" id="ask">
+            <label class="sr" for="url">Your website’s address</label>
+            <input id="url" name="url" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" placeholder="yoursite.com" aria-describedby="note">
+            <button class="go" type="submit">Film it</button>
+          </div>
+          <div class="side" id="got" hidden>
+            <code id="cmd" tabindex="-1">npx filmoth yoursite.com</code>
+            <button class="plain" id="again" type="button">Change</button><button class="go" id="copy" type="button">Copy</button>
+          </div>
+        </form>
+        <div class="screen" id="screen">
+          <canvas class="fill" id="fill" width="32" height="18" aria-hidden="true"></canvas>
+          <video id="feature" muted playsinline preload="metadata" poster="/films/wake.webp"></video>
+          <div class="leader" id="leader" hidden aria-hidden="true"><i></i><b>3</b></div>
+          <div class="card" id="card" hidden><small>Coming soon to your computer</small><strong id="cardname"></strong><span id="cardline">a film by you</span></div>
+          <canvas class="shade" id="shade" width="210" height="168" aria-hidden="true"></canvas>
+          <svg class="hand" id="hand" viewBox="-130 -110 260 260" aria-hidden="true"><path fill-rule="evenodd"/></svg>
+          <button class="cue" id="cue" type="button" tabindex="-1" aria-hidden="true"></button>
+          <div class="ctl"><button id="pause" type="button">Pause</button><button id="sound" type="button" aria-pressed="false">Sound on</button></div>
+        </div>
+      </div>
+    </div>
+    <div class="rail">
+      <p class="pitch">Give Otto a link. You get a launch film in your site’s own fonts, colours and words. Free, and made on your own computer.</p>
+      <p class="note" id="note" role="status">Type an address. No account, no upload.</p>
+      <ol class="programme" id="programme" aria-label="Films made with Filmoth"></ol>
+    </div>
+  </div>
+  <p class="writing" aria-hidden="true">Two dots in the corner of the film. Touch the second one. Three times.</p>
+</section>
+
+<section class="styles" id="styles" data-scene="styles">
+  <h2>One site, four directors</h2>
+  <p class="lead">Otto has moods. This is the same website in all of them. Pick one and your command changes with it.</p>
+  <fieldset class="moods" data-perch="0.94 0"><legend class="sr">Style of the film</legend>
+    <label class="mood"><input type="radio" name="style" value="bold" checked><video muted loop playsinline preload="none" poster="/films/style-bold.webp" data-src="/films/style-bold.mp4" aria-hidden="true"></video><span class="tag"><b>Blockbuster</b><i>Your colour floods the screen. Fast cuts, big words.</i></span></label>
+    <label class="mood"><input type="radio" name="style" value="calm"><video muted loop playsinline preload="none" poster="/films/style-calm.webp" data-src="/films/style-calm.mp4" aria-hidden="true"></video><span class="tag"><b>Quiet</b><i>Plenty of space, a slow camera and a piano.</i></span></label>
+    <label class="mood"><input type="radio" name="style" value="comic"><video muted loop playsinline preload="none" poster="/films/style-comic.webp" data-src="/films/style-comic.mp4" aria-hidden="true"></video><span class="tag"><b>Comic</b><i>Outlined words, dots and hard shadows. Everything pops.</i></span></label>
+    <label class="mood"><input type="radio" name="style" value="night"><video muted loop playsinline preload="none" poster="/films/style-night.webp" data-src="/films/style-night.mp4" aria-hidden="true"></video><span class="tag"><b>Midnight</b><i>A dark stage. The lights come up on your site.</i></span></label>
+  </fieldset>
+  <div class="cmdline"><code id="cmd2">npx filmoth yoursite.com</code><button class="go" id="copy2" type="button">Copy</button></div>
+</section>
+
+<section class="how" id="how" data-scene="how">
+  <div class="pin">
+    <div class="howtext"><h2>Otto takes your page apart</h2>
+      <ol class="parts">
+        <li><b>Your words, in your font</b> The headline opens the film, set in the site’s own Instrument Serif.</li>
+        <li><b>Your button</b> #2a44f0 becomes the colour of the film. At the end, a cursor presses the real thing.</li>
+        <li><b>Whatever moves</b> The boat sails while the camera watches. He films live, one frame at a time.</li>
+      </ol>
+      <p class="small">No AI is involved. This is what he took from Wake.</p></div>
+    <div class="blow" id="blow" aria-hidden="true"><div class="deck">
+      <div class="sheet base"></div>
+      <div class="sheet bit" style="--x:84;--y:118;--w:790;--h:306;--z:280"></div>
+      <div class="sheet bit" style="--x:84;--y:552;--w:264;--h:92;--z:150"></div>
+      <div class="sheet bit" style="--x:60;--y:640;--w:1080;--h:250;--z:64"></div>
+      <div class="swatches"><i style="--c:#0d0d12"></i><i style="--c:#2a44f0"></i><i style="--c:#f7f5f1"></i></div>
+    </div></div>
+  </div>
+</section>
+
+<section class="cutting" id="cutting" data-scene="cutting">
+  <h2>Don’t like his cut? Recut it</h2>
+  <p class="lead">When the filming is done, a cutting room opens in your browser. Switch the style, change the words, drag scenes around, swap the colours or the music. Wide, tall or square. The tall one films your phone version.</p>
+  <img class="room" data-perch="0.93 0" src="/img/cutting-room.webp" width="1440" height="900" alt="The cutting room: a preview of a film above a timeline of scenes, with controls for style, shape, music, colours and words" loading="lazy" decoding="async">
+</section>
+
+<section class="rules" id="rules" data-scene="rules">
+  <h2>Questions people ask a moth</h2>
+  <dl>
+    <div><dt>Why a command, and not a button?</dt><dd>A web page is not allowed to look inside another web page. A server could, and then somebody pays for it. So Otto works on your computer, and it costs nobody anything.</dd></div>
+    <div><dt>What do I need?</dt><dd>Node 20 or newer, and Google Chrome. If you have ffmpeg he uses it. If not, he manages. Expect two or three minutes per film.</dd></div>
+    <div><dt>What does he do to my site?</dt><dd>He opens it twice, once as a computer and once as a phone. He closes the cookie box, scrolls, hovers over your main button and may type an example in a search field. He never submits anything, and nothing is uploaded.</dd></div>
+    <div><dt>Who owns the film?</dt><dd>You do. The music is computed from scratch for each site, so nobody can claim it. The words are set in your site’s own font. Check that your font licence covers video.</dd></div>
+    <div><dt>Is there a watermark?</dt><dd>A small “made with filmoth” on the last card. Untick one box and it’s gone.</dd></div>
+    <div><dt>What can’t he film?</dt><dd>Pages behind a login, and sites that turn robots away. A very plain page makes a very plain film. He can only work with what’s there.</dd></div>
+  </dl>
+</section>
+
+<section class="theatre" id="credits" data-scene="credits">
+  <div class="silver" data-perch="0.9 0">
+    <p><span>Directed by</span><b>Otto</b></p>
+    <p><span>Projectionist</span><b>also Otto</b></p>
+    <p><span>Starring</span><b id="star">your website</b></p>
+    <p><span>Catering</span><b>one wool jumper</b></p>
+    <p><span>Otto would like to thank</span><b><button id="thanks" type="button">lamp</button></b></p>
+    <p><span>Produced by</span><b><a href="https://amiralibg.xyz">Amirali</a></b></p>
+  </div>
+  <p class="fin">No moths were harmed. <button type="button" id="backup">Back to the address bar</button></p>
+  <div class="crowd" id="crowd"></div>
+</section>
+</main>
+
+<div class="torch" id="torch" aria-hidden="true"></div>
+<div class="fly" id="fly"><button id="otto" type="button" aria-label="Poke Otto the moth"><canvas width="640" height="512" aria-hidden="true"></canvas><img class="hat" src="/otto/corn.webp" alt="" hidden></button></div>
+<p class="cc" id="cc" aria-hidden="true"></p>
+<p class="sr" id="tell" role="status"></p>
+<dialog id="lost" aria-label="The lost reel"></dialog>
+<noscript><p class="note">Without scripts Otto can’t fly, but he can still film. In a terminal, run <code>npx filmoth yoursite.com</code></p></noscript>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

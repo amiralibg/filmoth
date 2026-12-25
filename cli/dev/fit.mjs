@@ -1,0 +1,3 @@
+import { openBrowser } from '../src/browser.js'; import { serve } from '../src/server.js';
+const s = await serve(process.argv[2]), b = await openBrowser(), p = await b.newPage({ viewport: { width: 1920, height: 1080 } }); await p.goto(s.url + '/stage/index.html'); await p.waitForFunction(() => window.ready); await p.evaluate(() => at(1.5));
+console.log(await p.evaluate(() => { const e = document.querySelector('.head'); const o = [e.style.fontSize, e.offsetHeight, e.scrollHeight, e.parentElement.offsetHeight, getComputedStyle(e).lineHeight, [...e.querySelectorAll('.w')].map((w) => [w.textContent, w.offsetTop, w.offsetHeight, w.offsetWidth])]; return JSON.stringify(o); })); await b.close(); s.close();
