@@ -6,7 +6,7 @@ const hasFfmpeg = () => { try { return !process.env.FILMOTH_NO_FFMPEG && spawnSy
 // Photographs every frame of the stage, several browsers' pages at once, and packs them into one MP4 in order.
 export async function render(dir, out, { film: given, format, fps, onProgress = () => {}, signal } = {}) {
   const film = structuredClone(given || JSON.parse(await fs.readFile(path.join(dir, 'film.json'), 'utf8'))); if (format) film.format = format; fps ||= film.fps || 60;
-  if (!film.scenes.some((s) => s.on)) throw new FriendlyError('Every scene is switched off, so there is nothing to render.');
+  if (!film.scenes.some((s) => s.on)) throw new FriendlyError('همه‌ی صحنه‌ها حذف شده و چیزی برای ساختن نمونده');
   const [W, H] = SIZES[film.format] || SIZES.wide, total = lengthOf(film), frames = Math.round(total * fps), workers = Math.max(1, Math.min(4, Math.floor(os.cpus().length / 2)));
   const music = film.music === 'none' ? null : wav(score(film)); const body = JSON.stringify(film), srv = await serve(dir, { handle: (req, res, u) => { if (u.pathname !== '/film/film.json') return false; res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' }).end(body); return true; } }), browser = await openBrowser(['--disable-frame-rate-limit', '--disable-gpu-vsync']); let ff = null;
   try {
@@ -19,7 +19,7 @@ export async function render(dir, out, { film: given, format, fps, onProgress = 
     const sink = hasFfmpeg() ? await ffmpegSink(out, fps, music, dir) : await chromeSink(browser, srv, out, { W, H, fps, music }); ff = sink;
     const done = new Map(); let next = 0, taken = 0, wrote = 0, wake = []; const chunk = Math.max(15, Math.min(60, Math.ceil(frames / workers / 4)));
     const pump = async () => { while (wrote < frames) { while (!done.has(wrote)) await new Promise((r) => wake.push(r)); const b = done.get(wrote); done.delete(wrote); if (b instanceof Error) throw b; await sink.write(b, wrote); wrote++; if (wrote % 10 === 0 || wrote === frames) onProgress(wrote / frames); } };
-    const work = pages.map(async (pg) => { while (next < frames) { const a = next; next = Math.min(frames, a + chunk); for (let i = a; i < Math.min(frames, a + chunk); i++) { if (signal?.aborted) throw new FriendlyError('Stopped.'); while (i - wrote > chunk * (workers + 2)) await new Promise((r) => setTimeout(r, 20)); let b; try { b = await grab(pg, i); } catch (e) { b = e; } done.set(i, b); taken++; const w = wake; wake = []; w.forEach((f) => f()); if (b instanceof Error) throw b; } } });
+    const work = pages.map(async (pg) => { while (next < frames) { const a = next; next = Math.min(frames, a + chunk); for (let i = a; i < Math.min(frames, a + chunk); i++) { if (signal?.aborted) throw new FriendlyError('ساخت فیلم متوقف شد'); while (i - wrote > chunk * (workers + 2)) await new Promise((r) => setTimeout(r, 20)); let b; try { b = await grab(pg, i); } catch (e) { b = e; } done.set(i, b); taken++; const w = wake; wake = []; w.forEach((f) => f()); if (b instanceof Error) throw b; } } });
     await Promise.all([pump(), ...work]); await sink.end(); void taken; return { out, seconds: total, W, H, fps, encoder: sink.name };
   } finally { await browser.close().catch(() => {}); srv.close(); ff?.dispose?.(); }
 }

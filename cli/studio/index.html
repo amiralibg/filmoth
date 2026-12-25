@@ -1,29 +1,29 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The cutting room, Filmoth</title>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>اتاق تدوین Filmoth</title>
 <link rel="icon" href="img/icon.png"><link rel="stylesheet" href="/stage/stage.css"><link rel="stylesheet" href="studio.css"></head>
 <body>
 <header><b class="logo"><img src="img/icon.png" width="34" height="34" alt="">Filmoth</b>
-  <form id="ask"><label class="sr" for="url">Website address</label><input id="url" name="url" inputmode="url" autocomplete="url" spellcheck="false" placeholder="yoursite.com"><label class="chk"><input type="checkbox" id="dark">Dark version</label><button class="quiet">Film it</button></form>
-  <span class="acts"><button id="lights" type="button" class="icon" aria-pressed="false" aria-label="Dark cutting room"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.500A8.500 8.500 0 1 1 9.500 4a7 7 0 0 0 10.500 10.500z"/></svg></button><button id="render" class="big">Make the MP4</button></span></header>
+  <form id="ask"><label class="sr" for="url">آدرس سایت</label><input id="url" name="url" dir="ltr" inputmode="url" autocomplete="url" spellcheck="false" placeholder="yoursite.com"><label class="chk"><input type="checkbox" id="dark">نسخه‌ی تیره</label><button class="quiet">فیلمش رو بساز</button></form>
+  <span class="acts"><button id="lights" type="button" class="icon" aria-pressed="false" aria-label="تاریک کردن اتاق"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.500A8.500 8.500 0 1 1 9.500 4a7 7 0 0 0 10.500 10.500z"/></svg></button><button id="render" class="big">خروجی MP4</button></span></header>
 <main id="main" hidden>
-  <aside class="left" aria-label="Whole film">
-    <fieldset><legend>Style</legend><div class="tiles" id="style"></div></fieldset>
-    <fieldset><legend>Shape</legend><div class="seg shapes" id="format"></div></fieldset>
-    <fieldset><legend>Music</legend><div class="list" id="music"></div></fieldset>
+  <aside class="left" aria-label="کل فیلم">
+    <fieldset><legend>سبک</legend><div class="tiles" id="style"></div></fieldset>
+    <fieldset><legend>قاب</legend><div class="seg shapes" id="format"></div></fieldset>
+    <fieldset><legend>موسیقی</legend><div class="list" id="music"></div></fieldset>
   </aside>
-  <section class="mid" aria-label="Preview"><div class="screen"><canvas id="spill" width="32" height="18" aria-hidden="true"></canvas><div class="fit" id="fit"><div id="stage"></div></div></div>
-    <div class="deck"><button id="play" aria-pressed="false" aria-label="Play"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path class="pl" d="M8 5.300v13.400c0 .8.9 1.300 1.600.9l10.500-6.700c.6-.4.6-1.300 0-1.700L9.600 4.500C8.900 4 8 4.500 8 5.300z"/><path class="pa" d="M7 4.500h3.200v15H7zM13.800 4.500H17v15h-3.200z"/></svg></button><output id="time">0:00</output><p class="cc" id="cc" aria-live="off"></p><span id="host"></span></div>
+  <section class="mid" aria-label="پیش‌نمایش"><div class="screen"><canvas id="spill" width="32" height="18" aria-hidden="true"></canvas><div class="fit" id="fit"><div id="stage"></div></div></div>
+    <div class="deck"><button id="play" aria-pressed="false" aria-label="پخش"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path class="pl" d="M8 5.300v13.400c0 .8.9 1.300 1.600.9l10.500-6.700c.6-.4.6-1.300 0-1.700L9.600 4.500C8.900 4 8 4.500 8 5.300z"/><path class="pa" d="M7 4.500h3.200v15H7zM13.800 4.500H17v15h-3.200z"/></svg></button><output id="time">۰:۰۰</output><p class="cc" id="cc" aria-live="off"></p><span id="host" dir="ltr"></span></div>
   </section>
-  <aside class="right" aria-label="Scene and colours">
+  <aside class="right" aria-label="صحنه و رنگ‌ها">
     <section id="scene" class="scene"></section>
-    <fieldset class="cols"><legend>Colours</legend><label><input type="color" data-c="accent"><span>Main</span></label><label><input type="color" data-c="onAccent"><span>Text</span></label><label><input type="color" data-c="bg"><span>Page</span></label><label><input type="color" data-c="fg"><span>Ink</span></label></fieldset>
-    <fieldset class="last"><legend>Last card</legend><label class="chk"><input type="checkbox" id="credit">Small “made with filmoth”</label><label class="chk"><input type="checkbox" id="otto">Give the moth a part</label></fieldset>
-    <button id="reset" class="plain">Start over from the first cut</button>
+    <fieldset class="cols"><legend>رنگ‌ها</legend><label><input type="color" data-c="accent"><span>رنگ اصلی</span></label><label><input type="color" data-c="onAccent"><span>نوشته‌ی روی رنگ اصلی</span></label><label><input type="color" data-c="bg"><span>زمینه</span></label><label><input type="color" data-c="fg"><span>نوشته‌ی روی زمینه</span></label></fieldset>
+    <fieldset class="last"><legend>صحنه‌ی آخر</legend><label class="chk"><input type="checkbox" id="credit">امضای کوچیک filmoth</label><label class="chk"><input type="checkbox" id="otto">به شاپور هم نقش بده</label></fieldset>
+    <button id="reset" class="plain">همه‌ی تغییرها رو برگردون</button>
   </aside>
-  <section class="line" aria-label="Timeline"><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position in the film"><ol class="strip" id="strip" aria-label="Scenes, in order"></ol><i class="playhead" id="head" aria-hidden="true"></i></section>
+  <section class="line" aria-label="صحنه‌ها"><input id="seek" type="range" min="0" max="1000" value="0" aria-label="جای پخش توی فیلم"><ol class="strip" id="strip" aria-label="صحنه‌ها به ترتیب"></ol><i class="playhead" id="head" aria-hidden="true"></i></section>
 </main>
-<div class="wait" id="wait" hidden><img src="img/otto.webp" width="300" height="240" alt=""><p id="waittext" role="status"></p><div class="barr"><i id="waitbar"></i></div><button id="stop" class="plain" hidden>Stop</button></div>
-<div class="empty" id="empty" hidden><img src="img/otto.webp" width="340" height="272" alt=""><h1>What are we filming?</h1><p>Paste an address at the top. Otto opens it in Chrome on this computer, and nothing is uploaded.</p></div>
-<dialog id="done"><h2>That’s a wrap</h2><video id="result" controls playsinline></video><p id="where"></p><div class="go"><button id="reveal" class="big">Show the file</button><form method="dialog"><button class="plain">Keep cutting</button></form></div></dialog>
+<div class="wait" id="wait" hidden><img src="img/otto.webp" width="300" height="240" alt=""><p id="waittext" role="status"></p><div class="barr"><i id="waitbar"></i></div><button id="stop" class="plain" hidden>توقف</button></div>
+<div class="empty" id="empty" hidden><img src="img/otto.webp" width="340" height="272" alt=""><h1>از چی فیلم بگیریم؟</h1><p>آدرس رو اون بالا بنویس. شاپور با کروم همین کامپیوتر بازش می‌کنه و هیچی آپلود نمی‌شه.</p></div>
+<dialog id="done"><h2>کات. تموم شد</h2><video id="result" controls playsinline></video><p id="where" dir="ltr"></p><div class="go"><button id="reveal" class="big">فایل رو نشونم بده</button><form method="dialog"><button class="plain">ادامه‌ی تدوین</button></form></div></dialog>
 <div class="oops" id="oops" role="alert" hidden></div>
 <script type="module" src="studio.js"></script></body></html>

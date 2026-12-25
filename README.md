@@ -1,65 +1,155 @@
+<div dir="rtl">
+
 # Filmoth
 
-**Your website, now a major motion picture.**
+**سایتت به‌زودی روی پرده‌ی سینما**
 
-    npx filmoth yoursite.com
+</div>
 
-![A browser window with an address bar. A fluffy moth sits on it while a launch film plays underneath.](docs/page.webp)
+```
+npx filmoth yoursite.com
+```
 
-Otto, a moth, opens your site in Chrome on your computer and cuts a launch film in your own fonts, colours and words. It has music, runs at 60 frames a second and takes two or three minutes to make. There is no account and nothing is uploaded.
+![پنجره‌ی مرورگر با نوار آدرس. یه شاپرک پشمالو روش نشسته و توی پنجره یه فیلم معرفی پخش می‌شه.](docs/page.webp)
 
-You need Node 20 and Google Chrome. If ffmpeg is installed he uses it.
+<div dir="rtl">
 
-## The cutting room
+شاپور یه شاپرک فیلم‌سازه. سایتت رو توی کروم کامپیوتر خودت باز می‌کنه و با فونت، رنگ و جمله‌های خود سایت یه فیلم معرفی می‌سازه. فیلم موسیقی داره، ۶۰ فریم در ثانیه‌ست و ساختنش دو سه دقیقه طول می‌کشه. رایگانه، ثبت‌نام نمی‌خواد و چیزی آپلود نمی‌شه.
 
-When the filming is done, an editor opens in your browser. Switch the style, change the words, drag scenes around, swap the colours or the music, then save an MP4.
+به Node نسخه‌ی ۲۰ به بالا و گوگل کروم احتیاج داری. اگه ffmpeg داشته باشی ازش استفاده می‌کنه.
 
-![The cutting room: styles on the left, the film in the middle, a timeline below](docs/app.webp)
+## اتاق تدوین
 
-## Four styles
+فیلم‌برداری که تموم شد، اتاق تدوین توی مرورگرت باز می‌شه. سبک، نوشته‌ها، ترتیب صحنه‌ها، رنگ‌ها و موسیقی رو عوض کن و آخرش یه فایل MP4 بگیر.
 
-Blockbuster, Quiet, Comic and Midnight, from the same footage.
+![اتاق تدوین. سبک‌ها یه طرف، فیلم وسط، صحنه‌ها پایین.](docs/app.webp)
 
-![One site in four styles](docs/styles.webp)
+## چهار سبک
 
-## Commands
+گیشه‌ای، آروم، کمیک و نیمه‌شب. هر چهارتا از یه فیلم‌برداری ساخته می‌شن.
 
-    filmoth yoursite.com                      film it, then open the cutting room
-    filmoth yoursite.com --style comic        blockbuster, quiet, comic, midnight or all
-    filmoth yoursite.com --quick              straight to an MP4
-    filmoth yoursite.com --quick --format all wide, tall and square
-    filmoth localhost:3000                    works on a site that is not live yet
-    filmoth render filmoth/yoursite.com       render again after editing film.json
-    filmoth --help                            everything else
+![یه سایت توی چهار سبک](docs/styles.webp)
 
-## Good to know
+## دستورها
 
-- He never submits a form. He closes the cookie box, scrolls, hovers over your main button and may type an example in a search field.
-- The music is computed for each site from arithmetic, so there are no samples to license.
-- The words are set in your site's own font. Check that your font licence covers video.
-- He cannot film pages behind a login or sites that turn robots away. A page with no headline and no pictures makes a dull film.
-- The last card says "made with filmoth" in small letters. `--no-credit` removes it.
-- Tested on macOS. Windows and Linux should work and need testers.
+فیلم می‌گیره و اتاق تدوین رو باز می‌کنه:
 
-## How it is put together
+</div>
 
-- `cli/src/scout.js` visits the site and brings back words, fonts, colours, sections and live footage.
-- `cli/src/direct.js` turns that into a shot list, saved as `film.json`.
-- `cli/stage/` draws any moment of the film as a web page. The preview and the final render both use it. `styles.js` holds the four styles.
-- `cli/src/score.js` writes the music.
-- `cli/src/render.js` photographs every frame and makes the MP4.
-- `cli/studio/` is the cutting room, and `site/` is the landing page.
-- `art/` models Otto in Blender and packs his frames.
+```
+filmoth yoursite.com
+```
 
-[DECISIONS.md](DECISIONS.md) says why it works this way.
+<div dir="rtl">
 
-## Working on it
+سبک رو خودت انتخاب می‌کنی:
 
-    cd cli && npm install && npm test
-    node bin/filmoth.js yoursite.com
+</div>
 
-    cd site && npm install && npm run dev
+```
+filmoth yoursite.com --style blockbuster
+filmoth yoursite.com --style quiet
+filmoth yoursite.com --style comic
+filmoth yoursite.com --style midnight
+filmoth yoursite.com --style all
+```
 
-    node art/wings.mjs <out> && blender -b -P art/otto.py -- <out> all && node art/pack.mjs <out>
+<div dir="rtl">
 
-MIT licensed.
+بدون اتاق تدوین، یه‌راست فایل رو می‌سازه. دومی هر سه قاب افقی، عمودی و مربع رو می‌ده:
+
+</div>
+
+```
+filmoth yoursite.com --quick
+filmoth yoursite.com --quick --format all
+```
+
+<div dir="rtl">
+
+از سایتی که هنوز منتشر نشده هم فیلم می‌گیره:
+
+</div>
+
+```
+filmoth localhost:3000
+```
+
+<div dir="rtl">
+
+بعد از ویرایش film.json دوباره فیلم رو می‌سازه:
+
+</div>
+
+```
+filmoth render filmoth/yoursite.com
+```
+
+<div dir="rtl">
+
+بقیه‌ی گزینه‌ها:
+
+</div>
+
+```
+filmoth --help
+```
+
+<div dir="rtl">
+
+## خوبه بدونی
+
+- شاپور هیچ فرمی رو نمی‌فرسته. پیام کوکی رو می‌بنده، اسکرول می‌کنه، موس رو می‌بره روی دکمه‌ی اصلی و شاید توی جست‌وجو یه چیزی بنویسه.
+- آهنگ هر سایت از صفر ساخته می‌شه و هیچ صدای آماده‌ای توش نیست که مجوز بخواد.
+- نوشته‌ها با فونت سایت خودته. ببین مجوز فونتت ویدیو رو هم شامل می‌شه یا نه.
+- از صفحه‌هایی که لاگین می‌خوان و سایت‌هایی که ربات‌ها رو راه نمی‌دن نمی‌تونه فیلم بگیره. صفحه‌ی بدون تیتر و عکس هم فیلم جالبی نمی‌شه.
+- آخر فیلم ریز می‌نویسه با filmoth ساخته شده. با گزینه‌ی `--no-credit` پاک می‌شه.
+- روی مک امتحان شده. روی ویندوز و لینوکس هم باید کار کنه، ولی هنوز کسی امتحانش نکرده.
+- اگه نوشته‌های فارسی توی ترمینالت برعکس بود، اینجوری بزن:
+
+</div>
+
+```
+FILMOTH_RTL=terminal npx filmoth yoursite.com
+```
+
+<div dir="rtl">
+
+توی PowerShell اول این رو بزن:
+
+</div>
+
+```
+$env:FILMOTH_RTL="terminal"
+```
+
+<div dir="rtl">
+
+## پشت صحنه
+
+- `cli/src/scout.js` می‌ره سراغ سایت و با نوشته‌ها، فونت‌ها، رنگ‌ها، بخش‌ها و تصویر زنده برمی‌گرده.
+- `cli/src/direct.js` از اونا لیست صحنه‌ها رو می‌سازه و توی `film.json` ذخیره می‌کنه.
+- `cli/stage/` هر لحظه‌ی فیلم رو مثل یه صفحه‌ی وب می‌کشه. چهار سبک توی `styles.js` هستن.
+- `cli/src/score.js` موسیقی رو می‌سازه.
+- `cli/src/render.js` فریم‌ها رو یکی‌یکی می‌گیره و MP4 رو می‌سازه.
+- `cli/studio/` اتاق تدوینه و `site/` صفحه‌ی معرفی.
+- `art/` شاپور رو توی Blender می‌سازه.
+
+دلیل تصمیم‌ها توی [DECISIONS.md](DECISIONS.md) نوشته شده.
+
+## اگه خواستی روش کار کنی
+
+</div>
+
+```
+cd cli && npm install && npm test
+node bin/filmoth.js yoursite.com
+
+cd site && npm install && npm run dev
+```
+
+<div dir="rtl">
+
+مجوز MIT
+
+</div>

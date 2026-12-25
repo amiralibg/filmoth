@@ -1,4 +1,4 @@
-export interface Film { id: string; name: string; host: string; shape: 'wide' | 'tall' | 'square'; style: string; seconds: number; accent: string; on: string }
+export interface Film { id: string; name: string; host: string; style: string; seconds: number; accent: string; on: string }
 import data from './films.json';
 export const films = data as Film[];
 export const src = (f: Film) => `/films/${f.id}.mp4`;

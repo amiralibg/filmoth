@@ -1,3 +1,4 @@
+@font-face{font-family:"Filmoth Farsi";src:url(/stage/estedad.woff2) format("woff2");font-weight:400 800;unicode-range:U+600-6FF,U+200C}
 *{margin:0;box-sizing:border-box}
 html,body{background:#000;overflow:hidden}
 #stage{position:absolute;left:0;top:0;overflow:hidden;transform-origin:0 0;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
@@ -19,5 +20,5 @@ html,body{background:#000;overflow:hidden}
 .phone{position:absolute;background:#0b0b0d;will-change:transform}
 .cur{position:absolute;left:0;top:0;width:34px;height:44px;transform-origin:4px 3px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
 .cap{position:absolute}
-.credit{position:absolute;display:flex;align-items:center;gap:.5em;font:600 24px/1 ui-sans-serif,system-ui,sans-serif;direction:ltr;opacity:.72}
+.credit{position:absolute;display:flex;align-items:center;gap:.5em;font:600 24px/1.2 "Filmoth Farsi",ui-sans-serif,system-ui,sans-serif;direction:ltr;opacity:.72}
 .credit svg{height:1.5em;width:auto}

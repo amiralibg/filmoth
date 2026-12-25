@@ -2,9 +2,9 @@
 import { Output, Mp4OutputFormat, BufferTarget, VideoSampleSource, VideoSample, AudioBufferSource, canEncodeAudio, canEncodeVideo } from '/lib/mediabunny.mjs';
 const bin = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0)); let o, v, a, opt, buf, pen;
 window.start = async (x) => {
-  opt = x; pen = new OffscreenCanvas(x.W, x.H).getContext('2d', { alpha: false }); if (!(await canEncodeVideo('avc', { width: x.W, height: x.H, bitrate: 18e6 }))) return 'This browser cannot write MP4 video. Install ffmpeg and run the same command again.';
+  opt = x; pen = new OffscreenCanvas(x.W, x.H).getContext('2d', { alpha: false }); if (!(await canEncodeVideo('avc', { width: x.W, height: x.H, bitrate: 18e6 }))) return 'این کروم نمی‌تونه ویدیوی MP4 بسازه.\nffmpeg رو نصب کن و دوباره امتحان کن';
   o = new Output({ format: new Mp4OutputFormat({ fastStart: 'in-memory' }), target: new BufferTarget() }); v = new VideoSampleSource({ codec: 'avc', bitrate: x.W * x.H * x.fps * 0.09, keyFrameInterval: 2, latencyMode: 'quality' }); o.addVideoTrack(v, { frameRate: x.fps });
-  if (x.music) { if (!(await canEncodeAudio('aac'))) return 'This browser cannot write sound into an MP4. Install ffmpeg and run the same command again, or add --music none.'; a = new AudioBufferSource({ codec: 'aac', bitrate: 192e3 }); o.addAudioTrack(a); }
+  if (x.music) { if (!(await canEncodeAudio('aac'))) return 'این کروم نمی‌تونه روی MP4 صدا بذاره.\nffmpeg رو نصب کن و دوباره امتحان کن، یا موسیقی رو بی‌صدا کن:\n--music none'; a = new AudioBufferSource({ codec: 'aac', bitrate: 192e3 }); o.addAudioTrack(a); }
   await o.start(); if (x.music) { const c = new OfflineAudioContext(2, 48000, 48000); await a.add(await c.decodeAudioData(bin(x.music).buffer)); a.close(); } return 'ok';
 };
 window.add = async (list) => { for (const [i, s] of list) { const im = await createImageBitmap(new Blob([bin(s)], { type: 'image/jpeg' })); pen.drawImage(im, 0, 0); const f = new VideoSample(pen.canvas, { timestamp: i / opt.fps, duration: 1 / opt.fps }); await v.add(f); f.close(); im.close(); } };

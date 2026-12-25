@@ -33,7 +33,7 @@ A screenshot takes about 50 ms, so filming a moving page in real time stutters. 
 
 The film is set in the site's own fonts, which are downloaded to the person's computer for that film only and never shipped by us. Most webfont licences cover a website. Some charge separately for video or broadcast use. The site's owner already holds the licence, so the choice is theirs, and the landing page tells them to check. Someone filming a site they do not own may not have that right.
 
-Our own page uses Funnel Display for headings and Figtree for the rest, both under the SIL Open Font License. The licences are next to the files.
+Our own page sets Persian in Estedad and Latin in Funnel Display and Figtree, all under the SIL Open Font License. The licences are next to the files. Our copy of Estedad holds only the Persian and basic Latin letters, in weights 400 to 800.
 
 ## Four styles, one set of footage
 
@@ -41,12 +41,22 @@ A style (`cli/stage/styles.js`) decides the ground, how type arrives, how pictur
 
 ## The credit
 
-The last card carries a small "made with filmoth". It is on by default because it is how people find the tool. One checkbox or `--no-credit` removes it, with no payment and no nagging.
+The last card carries a small "made with filmoth", in Persian when the filmed site is Persian. It is on by default because it is how people find the tool. One checkbox or `--no-credit` removes it, with no payment and no nagging.
 
 ## The name
 
-Filmoth: film and moth. On 2026-12-25 npm and GitHub returned 404 for it, the .com registry had no record of it, and .dev, .app, .film, .video and .sh had no DNS delegation. A web search found no product with the name. Nothing is registered. The site's canonical address is set to `https://filmoth.com` in `site/.env` as a stand-in.
+Filmoth: film and moth. On 2026-12-25 npm and GitHub returned 404 for it, the .com registry had no record of it, and .dev, .app, .film, .video and .sh had no DNS delegation. A web search found no product with the name. Nothing is registered. The page lives at `https://filmoth.amiralibg.xyz`, set in `site/.env`.
 
 ## The look
 
-The page and the cutting room are neutral. Their one colour, `--film`, is the accent of whichever film is on screen, because taking a site's colour is what the tool does. Otto is rendered in Blender (`art/`), so he has fur and light instead of outlines, and the browser only draws ready frames.
+The page and the cutting room are neutral. Their one colour, `--film`, is the accent of whichever film is on screen, because taking a site's colour is what the tool does. The moth is rendered in Blender (`art/`), so he has fur and light instead of outlines, and the browser only draws ready frames.
+
+## Everything a person reads is Persian
+
+The tool is made for Persian Twitter, so the page, the cutting room, the terminal and the readme are Persian. The voice is spoken Persian and says "to". Code, comments and command options stay in English, because options are typed. Text uses plain punctuation only: no arrows, brackets, dashes, emoji or vowel marks.
+
+The moth is called Shapur, from shaparak, the Persian word for moth. His first name, Otto, is spelled the same as "iron" in Persian. File names and ids in the code still say otto.
+
+Most terminals print Persian letters unjoined and from the wrong side. `cli/src/farsi.js` joins and turns the text for them, and leaves it alone in the few that do it themselves. `FILMOTH_RTL=terminal` or `FILMOTH_RTL=filmoth` overrides the guess.
+
+The page reads right to left. The timeline in the cutting room runs left to right, like every video player.

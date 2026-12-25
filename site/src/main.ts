@@ -1,4 +1,4 @@
-import { $, calm, clamp } from './dom';
+import { $, calm, clamp, subtitle } from './dom';
 import { fly, mutter, otto, pointer, rest, setScene, wakeSheets } from './moth';
 import { changeover, house, marks, onUnlock, spill, start } from './screen';
 import './bar';
@@ -17,14 +17,14 @@ function explode() { const r = how.getBoundingClientRect(); if (r.top > innerHei
 
 /* input */
 addEventListener('pointermove', (e) => { pointer.x = e.clientX; pointer.y = e.clientY; pointer.at = performance.now(); pointer.seen = true; stir(); if (isDark()) beam(); }, { passive: true }); addEventListener('pointerdown', (e) => { pointer.x = e.clientX; pointer.y = e.clientY; pointer.at = performance.now(); pointer.seen = true; beam(); }, { passive: true });
-$('lights').onclick = () => lights(!isDark()); addEventListener('keydown', (e) => { if ((e.key === 'c' || e.key === 'C') && !(e.metaKey || e.ctrlKey || e.altKey) && !(e.target as Element).closest?.('input') && scrollY < innerHeight * 0.6) changeover(); if (e.key === 'Escape' && isDark()) lights(false); });
+$('lights').onclick = () => lights(!isDark()); addEventListener('keydown', (e) => { if (e.code === 'KeyC' && !(e.metaKey || e.ctrlKey || e.altKey) && !(e.target as Element).closest?.('input') && scrollY < innerHeight * 0.6) changeover(); if (e.key === 'Escape' && isDark()) lights(false); });
 $('backup').onclick = () => { scrollTo({ top: 0 }); $('url').focus({ preventScroll: true }); };
-onUnlock(async () => { const { showLostReel } = await import('./lost'); house.visible(false); showLostReel(() => { house.visible(true); if (!document.getElementById('relost')) document.querySelector('.fin')!.insertAdjacentHTML('beforeend', ' <button type="button" id="relost">Watch the lost reel again</button>'); $('relost').onclick = () => showLostReel(() => {}); }); });
+onUnlock(async () => { const { showLostReel } = await import('./lost'); house.visible(false); showLostReel(() => { house.visible(true); if (!document.getElementById('relost')) document.querySelector('.fin')!.insertAdjacentHTML('beforeend', ' <button type="button" id="relost">حلقه‌ی گمشده رو دوباره ببین</button>'); $('relost').onclick = () => showLostReel(() => {}); }); });
 
 /* the one clock */
 let last = performance.now(), said = last + 5200;
 function tick(t: number) {
-  requestAnimationFrame(tick); const dt = Math.min(0.034, (t - last) / 1000); last = t; marks(); if (document.hidden) return; const top = scrollY < innerHeight;
+  requestAnimationFrame(tick); const dt = Math.min(0.034, (t - last) / 1000); last = t; marks(); subtitle(); if (document.hidden) return; const top = scrollY < innerHeight;
   if (!calm.matches) { fly(t, dt); still(t); explode(); } if (top) { spill(t); puppet(t); }
   if (t > said) { said = t + 12000 + Math.random() * 8000; if (scrollY < innerHeight * 0.7 && !otto.asleep && !document.activeElement?.closest('form')) mutter(); }
 }

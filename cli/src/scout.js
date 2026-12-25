@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import { openBrowser, FriendlyError } from './browser.js';
+import { openBrowser, FriendlyError } from './browser.js'; import { digits } from './farsi.js';
 import { clockScript, fontWatch } from './clock.js';
 import { readPage, clearOverlays, hideBars, showBars, findSections } from './read-page.js';
 
@@ -29,7 +29,7 @@ export async function scout(url, dir, say = () => {}, opt = {}) {
 
     await p.evaluate(clearOverlays).catch(() => {}); await settle(shoot, lab, 3500);
     say('read'); const info = await p.evaluate(readPage);
-    if (/just a moment|attention required|access denied|verify you are human|are you a robot|captcha/i.test(info.title) || (res && res.status() >= 400)) throw new FriendlyError(res && res.status() >= 400 ? `${url} answered with an error (${res.status()}). Check the address.` : `${new URL(url).host} is asking whether we are human, and we are not. It blocks automated visits, so Filmoth cannot film it.`);
+    if (/just a moment|attention required|access denied|verify you are human|are you a robot|captcha/i.test(info.title) || (res && res.status() >= 400)) throw new FriendlyError(res && res.status() >= 400 ? `سایت خطای ${digits(res.status())} داد. آدرس رو چک کن:\n${url}` : `این سایت ربات‌ها رو راه نمی‌ده، برای همین نمی‌شه ازش فیلم گرفت:\n${new URL(url).host}`);
 
     // First screen: a sharp still, then live frames with the cursor doing something real.
     info.host = new URL(p.url()).host; say('hero'); const film = { url: p.url(), info, shots: {} };
@@ -84,9 +84,9 @@ export async function scout(url, dir, say = () => {}, opt = {}) {
 
 async function visit(p, url) {
   let res; try { res = await p.goto(url, { waitUntil: 'domcontentloaded', timeout: 45000 }); } catch (e) {
-    if (/ERR_NAME_NOT_RESOLVED/.test(e.message)) throw new FriendlyError(`No website answers at ${url}. Check the spelling.`);
-    if (/ERR_CONNECTION|ERR_ADDRESS|ERR_CERT|ERR_SSL/.test(e.message)) throw new FriendlyError(`Could not connect to ${url}. Is it running?`);
-    if (!/Timeout/i.test(e.message)) throw new FriendlyError(`Could not open ${url}: ${e.message.split('\n')[0]}`);
+    if (/ERR_NAME_NOT_RESOLVED/.test(e.message)) throw new FriendlyError(`سایتی به این آدرس پیدا نشد. ببین درست نوشتیش یا نه:\n${url}`);
+    if (/ERR_CONNECTION|ERR_ADDRESS|ERR_CERT|ERR_SSL/.test(e.message)) throw new FriendlyError(`شاپور نتونست به سایت وصل بشه. ببین سایت بالاست یا نه:\n${url}`);
+    if (!/Timeout/i.test(e.message)) throw new FriendlyError(`سایت باز نشد:\n${url}\n${e.message.split('\n')[0]}`);
   }
   await Promise.race([p.waitForLoadState('load').catch(() => {}), sleep(15000)]);
   await Promise.race([p.waitForLoadState('networkidle').catch(() => {}), sleep(6000)]);

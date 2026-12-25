@@ -1,7 +1,7 @@
-// What Otto is doing, the way a subtitle writer would put it.
+import { digits } from './farsi.js';
+// What Shapur is doing, the way a subtitle writer would put it.
 export const caption = (k, v = '') => ({
-  open: '[projector warms up]', read: '[moth reads your headline, twice]', hero: '[moth films the front page]', walk: '[moth walks the whole page, turning on the lights]',
-  section: `[moth inspects section ${v.replace('/', ' of ')}]`, live: '[something moved. moth is delighted]', scroll: '[moth scrolls, holding the camera very still]',
-  phone: '[moth looks at the phone version from up close]', fonts: '[moth packs your fonts]', render: `[film rolls ${v}]`,
-}[k] || `[${k}]`);
-export const MOTH = ['  \\\\   //  ', ' __\\\\_//__ ', '/ o (oo) o\\', '\\__/|><|\\_/', '  \\_|__|_/ '];
+  open: 'آپارات داره گرم می‌شه', read: 'شاپور تیتر سایتت رو دو بار خوند', hero: 'شاپور از صفحه‌ی اول فیلم می‌گیره', walk: 'شاپور کل صفحه رو می‌گرده و چراغ‌ها رو روشن می‌کنه',
+  section: `شاپور بخش ${digits(v).replace('/', ' از ')} رو بررسی می‌کنه`, live: 'یه چیزی تکون خورد. شاپور ذوق کرد', scroll: 'شاپور آروم اسکرول می‌کنه که دوربین نلرزه',
+  phone: 'شاپور از نزدیک به نسخه‌ی موبایل نگاه می‌کنه', fonts: 'شاپور فونت‌هات رو جمع می‌کنه', render: `فیلم داره ساخته می‌شه، ${digits(v)} درصد`,
+}[k] || 'شاپور مشغوله');

@@ -1,9 +1,9 @@
 import test from 'node:test'; import assert from 'node:assert/strict'; import http from 'node:http'; import os from 'node:os'; import path from 'node:path'; import fs from 'node:fs/promises';
-import { cleanUrl, folderFor } from '../src/studio.js'; import { brandOf, direct, contrast } from '../src/direct.js'; import { score, wav } from '../src/score.js'; import { lengthOf } from '../stage/stage.js'; import { STYLE_KEYS, restyle } from '../stage/styles.js'; import { serve } from '../src/server.js';
+import { cleanUrl, folderFor } from '../src/studio.js'; import { brandOf, direct, contrast } from '../src/direct.js'; import { score, wav } from '../src/score.js'; import { lengthOf } from '../stage/stage.js'; import { STYLE_KEYS, restyle } from '../stage/styles.js'; import { serve } from '../src/server.js'; import { visual, digits } from '../src/farsi.js';
 
 test('addresses are read the way people type them', () => {
   assert.equal(cleanUrl('wake.amiralibg.xyz'), 'https://wake.amiralibg.xyz/'); assert.equal(cleanUrl('localhost:3000/a'), 'http://localhost:3000/a'); assert.equal(cleanUrl(' http://x.dev '), 'http://x.dev/');
-  assert.throws(() => cleanUrl('yoursite'), /yoursite\.com/); assert.throws(() => cleanUrl(''), /address/); assert.throws(() => cleanUrl('file:///etc/passwd'), /only films websites/);
+  assert.throws(() => cleanUrl('yoursite'), /yoursite\.com/); assert.throws(() => cleanUrl(''), /آدرس/); assert.throws(() => cleanUrl('file:///etc/passwd'), /فقط از سایت/);
 });
 test('a film folder can never leave the films folder', () => { for (const u of ['https://a.com/../../etc', 'https://a.com/%2e%2e/%2e%2e/x', 'http://localhost:3000/']) assert.equal(path.dirname(folderFor(cleanUrl(u), '/films')), '/films'); });
 test('the brand comes from the site, not the slogan', () => {
@@ -18,3 +18,8 @@ test('the local server only answers this computer, and only its own folders', as
   const d = await fs.mkdtemp(path.join(os.tmpdir(), 'fm-')); await fs.writeFile(path.join(d, 'film.json'), '{}'); const s = await serve(d); const get = (p, host) => new Promise((r) => http.get({ port: s.port, host: '127.0.0.1', path: p, headers: host ? { host } : {} }, (x) => { x.resume(); r(x.statusCode); }));
   assert.equal(await get('/film/film.json'), 200); assert.equal(await get('/film/film.json', 'evil.example'), 403); assert.notEqual(await get('/film/..%2f..%2f..%2fetc%2fpasswd'), 200); assert.equal(await get('/film/../../package.json'), 404); s.close();
 });
+test('Persian reads correctly in a terminal that only prints left to right', () => {
+  assert.equal(visual('npx filmoth yoursite.com'), 'npx filmoth yoursite.com'); assert.equal(visual('سلام'), '\ufee1\ufefc\ufeb3'); // joined shapes, last letter first, lam and alef as one
+  assert.equal(visual('  می‌ره'), '  \ufee9\ufead\ufbfd\ufee3'); assert.match(visual('بخش ۱۲ از ۶'), /۶.*۱۲/); assert.match(visual('این رو بزن Ctrl C حالا'), /Ctrl C/); assert.equal(digits(3.5), '۳٫۵');
+});
+test('a Persian page is called by its Persian name', () => { assert.equal(brandOf({ title: 'Pofaki (پُفَکی) — Open-Source Font', site: '', lang: 'fa' }, 'pofaki.example'), 'پفکی'); assert.equal(brandOf({ title: 'Pofaki (پُفَکی) — Open-Source Font', site: '', lang: 'en' }, 'pofaki.example'), 'Pofaki'); });

@@ -1,9 +1,9 @@
-// Four directors. Same site, same words, a different film.
+// Four directors. Same site, same words, a different film. People read `name`; `word` is what they type after --style and what the file is called.
 export const STYLES = {
-  bold: { name: 'Blockbuster', about: 'Your colour floods the screen. Fast cuts, big words.', bpm: 120, music: (dark) => (dark ? 'night' : 'day') },
-  calm: { name: 'Quiet', about: 'Your page, plenty of space, a slow camera and a piano.', bpm: 96, music: () => 'soft', off: ['montage', 'words', 'scroll', 'phone', 'details', 'code'], on: ['statement'] },
-  comic: { name: 'Comic', about: 'Outlined words, dots and hard shadows. Everything pops.', bpm: 120, music: () => 'toy' },
-  night: { name: 'Midnight', about: 'A dark stage. The lights come up on your site.', bpm: 108, music: () => 'night', off: ['words'] },
+  bold: { name: 'گیشه‌ای', word: 'blockbuster', about: 'رنگ سایتت کل پرده رو می‌گیره. کات‌های تند، کلمه‌های درشت.', bpm: 120, music: (dark) => (dark ? 'night' : 'day') },
+  calm: { name: 'آروم', word: 'quiet', about: 'خلوت، با پیانو. دوربین هم عجله‌ای نداره.', bpm: 96, music: () => 'soft', off: ['montage', 'words', 'scroll', 'phone', 'details', 'code'], on: ['statement'] },
+  comic: { name: 'کمیک', word: 'comic', about: 'خط دور کلمه‌ها، خال‌های چاپی و سایه‌های تیز.', bpm: 120, music: () => 'toy' },
+  night: { name: 'نیمه‌شب', word: 'midnight', about: 'صحنه تاریکه و نور کم‌کم روی سایتت می‌افته.', bpm: 108, music: () => 'night', off: ['words'] },
 };
 export const STYLE_KEYS = Object.keys(STYLES);
 const lum = (h) => { const [r, g, b] = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)); return (0.3 * r + 0.59 * g + 0.11 * b) / 255; };

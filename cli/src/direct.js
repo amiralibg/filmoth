@@ -11,6 +11,7 @@ const tidy = (s) => s.replace(/\s*[⌘⇧⌥⌃]\s*\S*$/, '').replace(/^\W*\d+[.
 export function brandOf(info, host) {
   const label = host.replace(/^www\./, '').split('.')[0].toLowerCase(), norm = (s) => s.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
   const bits = info.title.split(/\s+[|–—·•:-]\s+|[|:،]\s+|\s[|]/).map((s) => s.trim()).filter(Boolean); const all = [info.site, ...bits].filter(Boolean);
+  const own = info.lang?.startsWith('fa') && info.title.match(/^\s*[\w .-]{2,24}\s*[(（]\s*([\u0600-\u06ff\u200c ]{2,24})[)）]/); if (own) return own[1].replace(/[\u064b-\u0652]/g, '').trim(); // "Pofaki (پفکی)" on a Persian page
   const hit = all.find((s) => norm(s) === label || norm(s) === norm(host)); if (hit) return hit.replace(/^[^\p{L}\p{N}]+/u, '');
   const word = info.title.split(/[\s,،:]+/).find((w) => norm(w) === label); if (word) { const seg = bits.find((x) => x.includes(word)); if (seg && seg.length <= 22 && norm(seg.split(' ')[0]) !== label) return seg; return word.replace(/[^\p{L}\p{N}.]/gu, ''); }
   const start = all.find((s) => norm(s).startsWith(label) && s.length < 26); if (start) return start;

@@ -1,7 +1,7 @@
 {
   "name": "filmoth",
   "version": "0.1.0",
-  "description": "Give it a link, get a launch film. Films a website in its own fonts, colours and words, on your own computer.",
+  "description": "لینک سایتت رو بده و یه فیلم معرفی با فونت، رنگ و جمله‌های خود سایت تحویل بگیر",
   "type": "module",
   "bin": {
     "filmoth": "bin/filmoth.js"
@@ -33,7 +33,7 @@
     "mediabunny": "^1.66.8",
     "playwright-core": "^1.66.1"
   },
-  "homepage": "https://github.com/amiralibg/filmoth#readme",
+  "homepage": "https://filmoth.amiralibg.xyz",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/amiralibg/filmoth.git",
