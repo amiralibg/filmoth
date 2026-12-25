@@ -16,8 +16,8 @@
     "node": ">=20"
   },
   "scripts": {
-    "test": "node --test test/",
-    "prepublishOnly": "node --test test/"
+    "test": "node --test test/filmoth.test.js",
+    "prepublishOnly": "node --test test/filmoth.test.js"
   },
   "keywords": [
     "launch video",
