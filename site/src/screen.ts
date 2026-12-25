@@ -1,8 +1,8 @@
 // The window: plays the films, lends its colour to the page, and hides the projectionist's secret.
 import { $, calm, cc, fa } from './dom';
-import { films, poster, src } from './films';
+import { CUT, films, poster, src } from './films';
 const v = $<HTMLVideoElement>('feature'), scr = $('screen'), cue = $<HTMLButtonElement>('cue'), list = $('programme'), root = document.documentElement; let at = 0, count = 0, marked = 0, busy = false, wanted = !calm.matches; let unlock = () => {}; export const onUnlock = (f: () => void) => { unlock = f; };
-list.innerHTML = films.map((f) => `<li><button type="button"><img src="/films/${f.id}-s.webp" width="88" height="50" alt="" decoding="async"><span><b><bdi>${f.name}</bdi></b><span>${f.style}، ${fa(f.seconds)} ثانیه</span></span></button></li>`).join(''); const rows = [...list.querySelectorAll('button')];
+list.innerHTML = films.map((f) => `<li><button type="button"><img src="/films/${f.id}-s.webp${CUT}" width="88" height="50" alt="" decoding="async"><span><b><bdi>${f.name}</bdi></b><span>${f.style}، ${fa(f.seconds)} ثانیه</span></span></button></li>`).join(''); const rows = [...list.querySelectorAll('button')];
 const label = () => { $('pause').setAttribute('aria-label', v.paused ? 'پخش' : 'مکث'); scr.classList.toggle('paused', v.paused); };
 export function tint(a: string, on: string) { root.style.setProperty('--film', a); root.style.setProperty('--on', on); }
 function load(i: number, go: boolean) { at = (i + films.length) % films.length; const f = films[at]!; v.poster = poster(f); v.src = src(f); v.setAttribute('aria-label', `فیلم ${fa(f.seconds)} ثانیه‌ای که از ${f.host} ساخته شده`); tint(f.accent, f.on); marked = 0; rows.forEach((b, k) => { b.setAttribute('aria-current', String(k === at)); if (k === at && innerWidth < 900) list.scrollBy({ left: b.getBoundingClientRect().right - list.getBoundingClientRect().right + 18, behavior: calm.matches ? 'instant' : 'smooth' }); }); label(); if (go) void v.play().catch(label); }
