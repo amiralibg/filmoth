@@ -22,7 +22,7 @@ export async function scout(url, dir, say = () => {}, opt = {}) {
     const p = await ctx.newPage(); const cdp = await ctx.newCDPSession(p);
     p.on('dialog', (d) => d.dismiss().catch(() => {}));
 
-    say('open'); const res = await visit(p, url);
+    say('open'); const res = await visit(p, url, say);
     const lab = await makeLab(ctx);
     const shoot = async (clip, scale = 1, q = 90) => Buffer.from((await cdp.send('Page.captureScreenshot', { format: 'jpeg', quality: q, ...(clip && { clip: { x: clip.x, y: clip.y, width: clip.w, height: clip.h, scale } }) })).data, 'base64');
     const save = async (name, buf) => { await fs.writeFile(path.join(dir, 'shots', name), buf); return `shots/${name}`; };
@@ -75,22 +75,37 @@ export async function scout(url, dir, say = () => {}, opt = {}) {
     if (info.height > VH * 1.9) { say('scroll'); film.shots.scroll = await scrollTake(p, cdp, save, info.height); }
 
     // The phone version.
-    if (info.responsive) { say('phone'); film.shots.phone = await phone(ctx, browser, url, save, lab, opt).catch(() => null); }
+    if (info.responsive) { say('phone'); film.shots.phone = await phone(ctx, browser, url, save, lab, opt, say).catch(() => null); }
 
     say('fonts'); film.fonts = await keepFonts(ctx, info, fonts, dir); delete info.faces;
     return film;
   } finally { await browser.close(); }
 }
 
-async function visit(p, url) {
-  let res; try { res = await p.goto(url, { waitUntil: 'domcontentloaded', timeout: 45000 }); } catch (e) {
-    if (/ERR_NAME_NOT_RESOLVED/.test(e.message)) throw new FriendlyError(`سایتی به این آدرس پیدا نشد. ببین درست نوشتیش یا نه:\n${url}`);
-    if (/ERR_CONNECTION|ERR_ADDRESS|ERR_CERT|ERR_SSL/.test(e.message)) throw new FriendlyError(`شاپور نتونست به سایت وصل بشه. ببین سایت بالاست یا نه:\n${url}`);
-    if (!/Timeout/i.test(e.message)) throw new FriendlyError(`سایت باز نشد:\n${url}\n${e.message.split('\n')[0]}`);
-  }
-  await Promise.race([p.waitForLoadState('load').catch(() => {}), sleep(15000)]);
-  await Promise.race([p.waitForLoadState('networkidle').catch(() => {}), sleep(6000)]);
-  await p.evaluate(() => Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 3000))])).catch(() => {}); await sleep(1200);
+// Many of the people who use this are on connections that drop now and then, so one dropped connection is not the end of the film.
+const DROPPED = /ERR_(CONNECTION_(RESET|CLOSED|ABORTED|TIMED_OUT)|EMPTY_RESPONSE|SSL_PROTOCOL_ERROR|HTTP2_\w+|QUIC_\w+|NETWORK_CHANGED|TIMED_OUT|SOCKET_NOT_CONNECTED)/, TRIES = 7;
+export async function visit(p, url, say = () => {}, wait = sleep) {
+  const host = new URL(url).hostname; let res, lost = new Set(), before = '';
+  // Without its own styles, scripts and pictures a site films badly. Fonts and styles count wherever they come from.
+  const drop = (r) => { const type = r.resourceType(); if (DROPPED.test(r.failure()?.errorText || '') && (/^(stylesheet|font)$/.test(type) || (/^(script|image)$/.test(type) && new URL(r.url()).hostname === host))) lost.add(r.url()); }; p.on('requestfailed', drop);
+  try {
+    for (let n = 1, reloads = 0; ; n++) {
+      lost = new Set(); let slow = false;
+      try { res = await p.goto(url, { waitUntil: 'domcontentloaded', timeout: 45000 }); } catch (e) {
+        if (/ERR_NAME_NOT_RESOLVED/.test(e.message)) throw new FriendlyError(`سایتی به این آدرس پیدا نشد. ببین درست نوشتیش یا نه:\n${url}`);
+        slow = /Timeout/i.test(e.message); const nothing = slow && p.url() === 'about:blank';
+        if ((DROPPED.test(e.message) && n < TRIES) || (nothing && n < 3)) { say('again'); await wait(Math.min(5000, 700 * n)); continue; }
+        if (nothing || DROPPED.test(e.message)) throw new FriendlyError(`اینترنت هی قطع می‌شه و سایت باز نمی‌شه. یه کم دیگه دوباره امتحان کن:\n${url}`);
+        if (/ERR_CONNECTION|ERR_ADDRESS|ERR_CERT|ERR_SSL/.test(e.message)) throw new FriendlyError(`شاپور نتونست به سایت وصل بشه. ببین سایت بالاست یا نه:\n${url}`);
+        if (!slow) throw new FriendlyError(`سایت باز نشد:\n${url}\n${e.message.split('\n')[0]}`);
+      }
+      await Promise.race([p.waitForLoadState('load').catch(() => {}), wait(15000)]);
+      await Promise.race([p.waitForLoadState('networkidle').catch(() => {}), wait(6000)]);
+      const now = [...lost].sort().join('\n'); if (!now || now === before || reloads >= 3) break; // the same files twice in a row means they are blocked, not unlucky
+      before = now; reloads++; say('again'); await wait(700);
+    }
+  } finally { p.off('requestfailed', drop); }
+  await p.evaluate(() => Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 3000))])).catch(() => {}); await wait(1200);
   return res;
 }
 
@@ -160,9 +175,9 @@ async function scrollTake(p, cdp, save, height) {
   return burst(p, cdp, save, 'scroll', null, n, fps, null, async (i) => p.evaluate((y) => window.scrollTo({ top: y, behavior: 'instant' }), ease(i / (n - 1)) * dist));
 }
 
-async function phone(ctx, browser, url, save, lab, opt) {
+async function phone(ctx, browser, url, save, lab, opt, say) {
   const m = await browser.newContext({ viewport: { width: 402, height: 874 }, deviceScaleFactor: 3, colorScheme: opt.dark ? 'dark' : 'light', isMobile: true, hasTouch: true, ignoreHTTPSErrors: true, userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1' });
-  await m.addInitScript(clockScript); const p = await m.newPage(); await visit(p, url); await p.evaluate(clearOverlays).catch(() => {}); await sleep(600);
+  await m.addInitScript(clockScript); const p = await m.newPage(); await visit(p, url, say); await p.evaluate(clearOverlays).catch(() => {}); await sleep(600);
   const wide = await p.evaluate(() => document.documentElement.scrollWidth); if (wide > 440) { await m.close(); return null; }
   const cdp = await m.newCDPSession(p); const h = await p.evaluate(() => document.documentElement.scrollHeight); const clip = null;
   const grab = async () => Buffer.from((await cdp.send('Page.captureScreenshot', { format: 'jpeg', quality: 88 })).data, 'base64');
@@ -186,7 +201,7 @@ async function keepFonts(ctx, info, seen, dir) {
     const fam = face.match(/font-family:\s*([^;]+);/)?.[1].trim().replace(/^["']|["']$/g, ''); if (!fam || !want.includes(fam.toLowerCase())) continue;
     const urls = [...face.matchAll(/url\("([^"]+)"\)/g)].map((m) => m[1]); const u = urls.find((x) => /woff2/.test(x)) || urls[0]; if (!u || n >= 40) continue;
     let body = u.startsWith('data:') ? Buffer.from(u.split(',')[1], 'base64') : await seen.get(u); const loaded = !!body;
-    if (!body) { try { const r = await ctx.request.get(u, { timeout: 8000, headers: { referer: info.url || '' } }); if (r.ok()) body = await r.body(); } catch {} }
+    if (!body) { try { const r = await ctx.request.get(u, { timeout: 8000, maxRetries: 4, headers: { referer: info.url || '' } }); if (r.ok()) body = await r.body(); } catch {} }
     if (!body || !body.length) continue; n++;
     const name = crypto.createHash('sha1').update(u.slice(0, 4000)).digest('hex').slice(0, 10) + '.woff2'; await fs.writeFile(path.join(dir, 'fonts', name), body);
     out.push(face.replace(/src:\s*[^;]+;/, `src: url("fonts/${name}");`).replace(/font-display:[^;]+;/, '')); void loaded;

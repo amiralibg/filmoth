@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict'; import http from 'node:http'; import os from 'node:os'; import path from 'node:path'; import fs from 'node:fs/promises';
-import { cleanUrl, folderFor } from '../src/studio.js'; import { brandOf, direct, contrast } from '../src/direct.js'; import { edit, score, wav } from '../src/score.js'; import { lengthOf, timeline } from '../stage/stage.js'; import { TRACKS } from '../stage/tracks.js'; import { STYLE_KEYS, restyle } from '../stage/styles.js'; import { serve } from '../src/server.js'; import { visual, digits } from '../src/farsi.js';
+import { cleanUrl, folderFor } from '../src/studio.js'; import { brandOf, direct, contrast } from '../src/direct.js'; import { edit, score, wav } from '../src/score.js'; import { lengthOf, timeline } from '../stage/stage.js'; import { TRACKS } from '../stage/tracks.js'; import { STYLE_KEYS, restyle } from '../stage/styles.js'; import { serve } from '../src/server.js'; import { visit } from '../src/scout.js'; import { visual, digits } from '../src/farsi.js';
 
 test('addresses are read the way people type them', () => {
   assert.equal(cleanUrl('wake.amiralibg.xyz'), 'https://wake.amiralibg.xyz/'); assert.equal(cleanUrl('localhost:3000/a'), 'http://localhost:3000/a'); assert.equal(cleanUrl(' http://x.dev '), 'http://x.dev/');
@@ -23,6 +23,18 @@ test('every recording plays from start to end, however long the film is', async 
   }
 });
 test('a film saved by an older version still has music and still cuts on its beat', async () => { const f = direct(page()); f.music = 'night'; f.bpm = 108; assert.ok(edit(f).cues.length); assert.equal(lengthOf(f).toFixed(3), lengthOf({ ...f, music: 'jazz' }).toFixed(3)); f.music = 'none'; assert.equal((await score(f)).left.length, Math.ceil(lengthOf(f) * 48000)); });
+// A stand-in for Chrome's page. Each visit plays the next step: an error to throw, or a list of files that got cut off.
+const flaky = (steps) => { const on = new Set(), p = { went: 0, url: () => 'about:blank', on: (_, f) => on.add(f), off: (_, f) => on.delete(f), waitForLoadState: async () => {}, evaluate: async () => {}, goto: async () => { const s = steps[Math.min(p.went++, steps.length - 1)]; if (typeof s === 'string') throw new Error('page.goto: net::' + s); for (const [u, type] of s || []) for (const f of on) f({ resourceType: () => type, url: () => u, failure: () => ({ errorText: 'net::ERR_CONNECTION_RESET' }) }); return 'page'; } }; return p; };
+const go = (p, said = []) => visit(p, 'https://a.dev/', (k) => said.push(k), async () => {});
+test('a dropped connection is tried again, a dead site is not', async () => {
+  const said = [], p = flaky(['ERR_CONNECTION_RESET', 'ERR_CONNECTION_CLOSED', 'ERR_CONNECTION_RESET', null]); assert.equal(await go(p, said), 'page'); assert.equal(p.went, 4); assert.deepEqual(said, ['again', 'again', 'again']);
+  const gone = flaky(['ERR_CONNECTION_REFUSED']); await assert.rejects(go(gone), /بالاست/); assert.equal(gone.went, 1); const typo = flaky(['ERR_NAME_NOT_RESOLVED']); await assert.rejects(go(typo), /پیدا نشد/); assert.equal(typo.went, 1);
+  const bad = flaky(['ERR_CONNECTION_RESET']); await assert.rejects(go(bad), /اینترنت/); assert.equal(bad.went, 7);
+});
+test('a page that lost its styles on the way is opened again', async () => {
+  const css = [['https://cdn.dev/a.css', 'stylesheet']], p = flaky([css, null]); await go(p); assert.equal(p.went, 2); const blocked = flaky([css]); await go(blocked); assert.equal(blocked.went, 2); // still missing, so it is blocked and we film what there is
+  const ads = flaky([[['https://ads.dev/x.js', 'script']]]); await go(ads); assert.equal(ads.went, 1);
+});
 test('the local server only answers this computer, and only its own folders', async () => {
   const d = await fs.mkdtemp(path.join(os.tmpdir(), 'fm-')); await fs.writeFile(path.join(d, 'film.json'), '{}'); const s = await serve(d); const get = (p, host) => new Promise((r) => http.get({ port: s.port, host: '127.0.0.1', path: p, headers: host ? { host } : {} }, (x) => { x.resume(); r(x.statusCode); }));
   assert.equal(await get('/film/film.json'), 200); assert.equal(await get('/film/film.json', 'evil.example'), 403); assert.notEqual(await get('/film/..%2f..%2f..%2fetc%2fpasswd'), 200); assert.equal(await get('/film/../../package.json'), 404); s.close();
