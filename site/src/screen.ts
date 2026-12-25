@@ -22,10 +22,7 @@ export function marks() { if (v.paused || !v.duration) { cue.classList.remove('o
 export function changeover() { if (busy || !marked) { if (count) { count = 0; cc('الان وقتش نبود. از اول', 2200, 1); } return; } if (marked === 1) { cc('این نقطه‌ی اول بود. یعنی آماده باش', 2800, 1); return; } count++; if (count < 3) { cc(`حلقه عوض شد، ${fa(count)} از ۳`, 3000, 1); load(at + 1, true); } else { count = 0; cc('حلقه عوض شد، ۳ از ۳. ته جعبه یه چیز دیگه هم هست', 4000, 1); load(at + 1, true); setTimeout(unlock, 900); } }
 cue.onclick = (e) => { e.stopPropagation(); changeover(); };
 
-const wait = (ms: number) => new Promise((r) => setTimeout(r, ms)), CARDS = [['#1f6b4a', '#ffffff'], ['#ffc53d', '#111216'], ['#3f3df0', '#ffffff'], ['#ff5c38', '#111216'], ['#e84393', '#111216'], ['#0f8f9c', '#ffffff']] as const; let run = 0;
-export async function titleCard(name: string, line: string) {
-  busy = true; const me = ++run; v.pause(); let h = 0; for (const c of name) h = (h * 31 + c.charCodeAt(0)) >>> 0; const [bg, fg] = CARDS[h % CARDS.length]!; tint(bg, fg); const l = $('leader'), sweep = l.querySelector('i')!, num = l.querySelector('b')!, card = $('card'); card.hidden = true;
-  if (!calm.matches) { l.hidden = false; for (const n of ['3', '2', '1']) { num.textContent = fa(+n); const t0 = performance.now(); while (performance.now() - t0 < 430) { if (me !== run) return; sweep.style.setProperty('--a', `${(performance.now() - t0) / 430}turn`); await new Promise((r) => requestAnimationFrame(r)); } } l.hidden = true; }
-  $('cardname').textContent = name; $('cardname').style.fontSize = `${Math.min(17, 142 / Math.max(6, name.length))}cqw`; $('cardline').textContent = line; card.hidden = false; await wait(10);
-}
-export function back() { if (!busy) return; run++; busy = false; $('card').hidden = true; $('leader').hidden = true; const f = films[at]!; tint(f.accent, f.on); if (wanted) void v.play().catch(() => {}); }
+const CARDS = [['#1f6b4a', '#ffffff'], ['#ffc53d', '#111216'], ['#3f3df0', '#ffffff'], ['#ff5c38', '#111216'], ['#e84393', '#111216'], ['#0f8f9c', '#ffffff']] as const;
+/** Stops the film and gives the page a colour that belongs to this address. */
+export function hold(name: string) { busy = true; v.pause(); let h = 0; for (const c of name) h = (h * 31 + c.charCodeAt(0)) >>> 0; const [bg, on] = CARDS[h % CARDS.length]!; tint(bg, on); }
+export function back() { if (!busy) return; busy = false; const f = films[at]!; tint(f.accent, f.on); if (wanted) void v.play().catch(() => {}); }

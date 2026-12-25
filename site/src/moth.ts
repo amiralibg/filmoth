@@ -26,7 +26,7 @@ const line = document.querySelector('h1 span')!; export const SPOT = () => { if 
 function home(t: number): Aim {
   if (scene !== 'hero') { if (perch) { const [a, b] = perch.dataset.perch!.split(' ').map(Number); return sit(perch, a, b); } return { x: innerWidth * 0.14, y: innerHeight * (innerWidth > 900 ? 0.2 : 0.11) + Math.sin(t / 700) * 14 }; }
   if (dark && pointer.seen && t - pointer.at < 1800 && matchMedia('(pointer: fine)').matches) { const a = t / 420; return { x: pointer.x + Math.cos(a) * 110, y: pointer.y - 60 + Math.sin(a) * 50, fast: 1.5 }; } // in the dark, the pointer is a light
-  const lap = (t / 1000) % 15; if (lap > 10.4) { const r = screen.getBoundingClientRect(), k = (lap - 10.4) / 4.6; return { x: r.left + r.width * (0.14 + 0.62 * Math.sin(k * Math.PI)), y: r.top + r.height * (0.36 + 0.2 * Math.sin(k * 9)) }; } // he can't help it
+  const lap = (t / 1000) % 15; if (lap > 10.4 && !screen.hidden) { const r = screen.getBoundingClientRect(), k = (lap - 10.4) / 4.6; return { x: r.left + r.width * (0.14 + 0.62 * Math.sin(k * Math.PI)), y: r.top + r.height * (0.36 + 0.2 * Math.sin(k * 9)) }; } // he can't help it
   return sit(win, SPOT());
 }
 
@@ -39,7 +39,7 @@ function draw(t: number, open: number) {
   if (key !== shown && ok(img)) { shown = key; cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, FW, FH); if (flip) cx.setTransform(-1, 0, 0, 1, FW, 0); cx.drawImage(img, sxx, syy, sw, sh, 0, 0, FW, FH); sx.setTransform(1, 0, 0, 1, 0, 0); sx.clearRect(0, 0, 210, 168); sx.drawImage(cv, 0, 0, 210, 168); }
 }
 function shadow(tilt: number) { // his shadow falls on whatever is playing
-  const r = screen.getBoundingClientRect(); if (r.bottom < 0) return; const k = 1.5, w = otto.w * k, x = otto.x - r.left - otto.w * 0.2, y = otto.y - r.top + otto.w * 0.24; shade.style.width = `${w}px`; shade.style.height = `${w * 0.8}px`; shade.style.transform = `translate(${(x - w / 2).toFixed(1)}px,${(y - w * 0.44).toFixed(1)}px) rotate(${tilt.toFixed(1)}deg)`;
+  if (screen.hidden) return; const r = screen.getBoundingClientRect(); if (r.bottom < 0) return; const k = 1.5, w = otto.w * k, x = otto.x - r.left - otto.w * 0.2, y = otto.y - r.top + otto.w * 0.24; shade.style.width = `${w}px`; shade.style.height = `${w * 0.8}px`; shade.style.transform = `translate(${(x - w / 2).toFixed(1)}px,${(y - w * 0.44).toFixed(1)}px) rotate(${tilt.toFixed(1)}deg)`;
 }
 function place(tilt: number) { box.style.transform = `translate(${otto.x.toFixed(1)}px,${otto.y.toFixed(1)}px) rotate(${tilt.toFixed(2)}deg)`; shadow(tilt); }
 export function rest() { size(); otto.landed = true; const g = scene === 'hero' ? sit(win, SPOT()) : home(0); otto.x = g.x; otto.y = g.y; draw(performance.now(), 1); place(0); }

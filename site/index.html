@@ -42,28 +42,42 @@
           <div class="side" id="ask">
             <label class="sr" for="url">آدرس سایتت</label>
             <input id="url" name="url" type="text" dir="ltr" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" placeholder="yoursite.com" aria-describedby="note">
-            <button class="go" type="submit">فیلمش رو بساز</button>
-          </div>
-          <div class="side" id="got" hidden>
-            <code id="cmd" dir="ltr" tabindex="-1">npx filmoth yoursite.com</code>
-            <button class="plain" id="again" type="button">عوضش کن</button><button class="go" id="copy" type="button">کپی</button>
+            <button class="go" id="shoot" type="submit">فیلمش رو بساز</button>
+            <button class="plain" id="again" type="button" hidden>برگرد به فیلم‌ها</button>
           </div>
         </form>
         <div class="screen" id="screen">
           <canvas class="fill" id="fill" width="32" height="18" aria-hidden="true"></canvas>
           <video id="feature" muted playsinline preload="metadata" poster="/films/bun.webp"></video>
-          <div class="leader" id="leader" hidden aria-hidden="true"><i></i><b>۳</b></div>
-          <div class="card" id="card" hidden><small>اکران روی کامپیوتر خودت</small><strong id="cardname" dir="ltr"></strong><span id="cardline">به کارگردانی خودت</span></div>
           <canvas class="shade" id="shade" width="210" height="168" aria-hidden="true"></canvas>
           <svg class="hand" id="hand" viewBox="-130 -110 260 260" aria-hidden="true"><path fill-rule="evenodd"/></svg>
           <button class="cue" id="cue" type="button" tabindex="-1" aria-hidden="true"></button>
           <div class="ctl"><button id="sound" type="button" aria-pressed="false" aria-label="صدا رو باز کن"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="cone" d="M4 9.500v5h3.500l5 4v-13l-5 4z"/><path class="on" d="M16 9a4.300 4.300 0 0 1 0 6M18.500 6.500a8 8 0 0 1 0 11"/><path class="off" d="M16.500 9.500l5 5M21.500 9.500l-5 5"/></svg></button><button id="pause" type="button" aria-label="مکث"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pa" d="M8.500 6v12M15.500 6v12"/><path class="pl" d="M8.500 5.500v13l10-6.500z"/></svg></button></div>
         </div>
+        <section class="guide" id="guide" aria-labelledby="guidetitle" hidden>
+          <div class="ghead">
+            <div><h2 id="guidetitle" tabindex="-1">بقیه‌ش با کامپیوتر خودته</h2>
+              <p>مرورگر نمی‌ذاره همین‌جا از سایتت فیلم بگیریم. این چهار قدم رو که بری، شاپور روی کامپیوتر خودت فیلم رو می‌سازه.</p></div>
+            <fieldset class="os"><legend class="sr">سیستم کامپیوترت</legend><label><input type="radio" name="os" value="mac">مک</label><label><input type="radio" name="os" value="win">ویندوز</label><label><input type="radio" name="os" value="linux">لینوکس</label></fieldset>
+          </div>
+          <p class="need"><span><b>قبلش</b> باید Node و کروم روی کامپیوترت باشه. Node یه برنامه‌ی رایگانه که این دستور باهاش اجرا می‌شه.</span> <span class="gets"><a href="https://nodejs.org/en/download" target="_blank" rel="noopener">دانلود Node</a><a href="https://www.google.com/chrome/" target="_blank" rel="noopener">دانلود کروم</a></span></p>
+          <ol class="board">
+            <li class="now"><div class="shot first"><code id="cmd" dir="ltr">npx filmoth yoursite.com</code><button id="copy" type="button">کپی</button></div>
+              <h3>دستور رو کپی کن</h3><p id="s1">این دستور مخصوص سایت خودته.</p></li>
+            <li><div class="shot" aria-hidden="true"><div class="keys" id="keys" dir="ltr"></div><div class="find" dir="ltr"><svg viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6"/><path d="M15 15l5 5"/></svg><b id="app">Terminal</b><i></i></div></div>
+              <h3>ترمینال رو باز کن</h3><p id="s2"></p></li>
+            <li><div class="shot" aria-hidden="true"><div class="term" dir="ltr"><p><s id="ps1">$</s> <b id="cmd3">npx filmoth yoursite.com</b></p><p>Ok to proceed? (y)<i></i></p></div><kbd class="enter" dir="ltr">Enter</kbd></div>
+              <h3>پیست کن و Enter بزن</h3><p id="s3"></p></li>
+            <li><div class="shot" aria-hidden="true"><div class="room4"><img src="/img/cutting-room.webp" width="1440" height="900" alt=""><div class="prem"><small>اکران روی کامپیوتر خودت</small><strong id="cardname" dir="ltr"></strong><span id="cardline"></span></div></div></div>
+              <h3>دو سه دقیقه صبر کن</h3><p>فیلم‌برداری که تموم شد، اتاق تدوین خودبه‌خود توی مرورگرت باز می‌شه و فیلم رو همون‌جا می‌بینی و ذخیره می‌کنی. تا کارت تموم نشده ترمینال رو نبند.</p></li>
+          </ol>
+          <div class="help"><p id="stuck"></p><p>این دستور فقط سایتت رو باز می‌کنه و ازش فیلم می‌گیره. چیزی آپلود نمی‌کنه و <a href="https://github.com/amiralibg/filmoth" target="_blank" rel="noopener">کدش هم روی گیت‌هاب بازه</a>.</p></div>
+        </section>
       </div>
     </div>
     <div class="rail">
       <p class="pitch">شاپور یه شاپرک فیلم‌سازه. لینک سایتت رو بهش بده تا با فونت، رنگ و جمله‌های خودت یه فیلم معرفی بسازه. رایگانه، هوش مصنوعی نداره و روی کامپیوتر خودت ساخته می‌شه.</p>
-      <p class="note" id="note" role="status">آدرس رو توی نوار بالای فیلم بنویس و دستوری رو که می‌گیری توی ترمینال بزن. نه ثبت‌نام داره، نه آپلود.</p>
+      <p class="note" id="note" role="status">آدرس سایتت رو بالای فیلم بنویس. یه دستور بهت می‌دیم که روی کامپیوتر خودت بزنی، قدم‌به‌قدم هم می‌گیم چی‌کار کنی. نه ثبت‌نام داره، نه آپلود.</p>
       <ol class="programme" id="programme" aria-label="فیلم‌هایی که با Filmoth ساخته شدن"></ol>
     </div>
   </div>
@@ -80,6 +94,7 @@
     <label class="mood"><span class="poster"><video muted playsinline preload="none" poster="/films/style-night.webp" data-src="/films/style-night.mp4" aria-hidden="true"></video></span><input type="radio" name="style" value="night"><b>نیمه‌شب</b><i>صحنه تاریکه و نور کم‌کم روی سایتت می‌افته.</i></label>
   </fieldset>
   <div class="cmdline"><code id="cmd2" dir="ltr">npx filmoth yoursite.com</code><button class="go" id="copy2" type="button">کپی</button></div>
+  <p class="after">این رو باید توی ترمینال کامپیوترت بزنی. <button type="button" id="steps">قدم‌به‌قدم نشونم بده</button></p>
 </section>
 
 <section class="how" id="how" data-scene="how">
