@@ -45,7 +45,7 @@ The last card carries a small "made with filmoth", in Persian when the filmed si
 
 ## The name
 
-Filmoth: film and moth. On 2026-12-25 npm and GitHub returned 404 for it, the .com registry had no record of it, and .dev, .app, .film, .video and .sh had no DNS delegation. A web search found no product with the name. Nothing is registered. The page lives at `https://filmoth.amiralibg.xyz`, set in `site/.env`.
+Filmoth: film and moth. On 2026-12-25 npm and GitHub returned 404 for it, the .com registry had no record of it, and .dev, .app, .film, .video and .sh had no DNS delegation. A web search found no product with the name. Nothing is registered. The page lives at `https://filmoth.amiralibg.xyz`, set in `site/vite.config.js`.
 
 ## The look
 

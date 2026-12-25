@@ -7,6 +7,5 @@ dist/
 /filmoth/
 cli/filmoth/
 
-!site/.env
 
 /films/
