@@ -21,7 +21,7 @@ const foot = () => otto.w * 0.8 * FOOT;
 const screen = $('screen'), win = $('win'); let scene = 'hero', perch: HTMLElement | null = null; export const setScene = (s: string) => { scene = s; perch = document.querySelector(`[data-scene="${s}"] [data-perch], [data-scene="${s}"][data-perch]`); };
 const sit = (e: Element, a = 0.9, b = 0): Aim => { const r = e.getBoundingClientRect(); return { x: clamp(r.left + r.width * a, otto.w * 0.36, innerWidth - otto.w * 0.4), y: r.top + r.height * b - foot() + 4, land: true }; };
 /** On the edge of the window, clear of the headline on one side and the button on the other. */
-const line = document.querySelector('h1 span')!, SPOT = () => { if (innerWidth <= 900) return 0.5; const w = win.getBoundingClientRect(); return Math.min(0.27, (line.getBoundingClientRect().left - otto.w * 0.47 - 6 - w.left) / w.width); }; let dark = false; export const setDark = (d: boolean) => { dark = d; };
+const line = document.querySelector('h1 span')!; export const SPOT = () => { if (innerWidth <= 900) return 0.5; const w = win.getBoundingClientRect(); return Math.min(0.27, (line.getBoundingClientRect().left - otto.w * 0.47 - 6 - w.left) / w.width); }; let dark = false; export const setDark = (d: boolean) => { dark = d; };
 
 function home(t: number): Aim {
   if (scene !== 'hero') { if (perch) { const [a, b] = perch.dataset.perch!.split(' ').map(Number); return sit(perch, a, b); } return { x: innerWidth * 0.14, y: innerHeight * (innerWidth > 900 ? 0.2 : 0.11) + Math.sin(t / 700) * 14 }; }

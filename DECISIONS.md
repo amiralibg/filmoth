@@ -33,7 +33,7 @@ A screenshot takes about 50 ms, so filming a moving page in real time stutters. 
 
 The film is set in the site's own fonts, which are downloaded to the person's computer for that film only and never shipped by us. Most webfont licences cover a website. Some charge separately for video or broadcast use. The site's owner already holds the licence, so the choice is theirs, and the landing page tells them to check. Someone filming a site they do not own may not have that right.
 
-Our own page sets Persian in Estedad and Latin in Funnel Display and Figtree, all under the SIL Open Font License. The licences are next to the files. Our copy of Estedad holds only the Persian and basic Latin letters, in weights 400 to 800.
+Our own page sets Persian in Estedad, Latin in Figtree and the logo in Funnel Display, all under the SIL Open Font License. The licences are next to the files. Our copy of Estedad holds only the Persian and basic Latin letters, in weights 400 to 800.
 
 ## Four styles, one set of footage
 
@@ -53,7 +53,7 @@ The page and the cutting room are neutral. Their one colour, `--film`, is the ac
 
 ## Everything a person reads is Persian
 
-The tool is made for Persian Twitter, so the page, the cutting room, the terminal and the readme are Persian. The voice is spoken Persian and says "to". Code, comments and command options stay in English, because options are typed. Text uses plain punctuation only: no arrows, brackets, dashes, emoji or vowel marks.
+The tool is made for Persian Twitter, so the page, the cutting room and the terminal are Persian. The readme is English first, with `README.fa.md` beside it. The voice is spoken Persian and says "to". Code, comments and command options stay in English, because options are typed. Text uses plain punctuation only: no arrows, brackets, dashes, emoji or vowel marks.
 
 The moth is called Shapur, from shaparak, the Persian word for moth. His first name, Otto, is spelled the same as "iron" in Persian. File names and ids in the code still say otto.
 

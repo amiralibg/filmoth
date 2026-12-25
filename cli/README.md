@@ -1,132 +1,53 @@
-<div dir="rtl">
-
 # Filmoth
 
-**سایتت به‌زودی روی پرده‌ی سینما**
+[راهنمای فارسی](https://github.com/amiralibg/filmoth/blob/main/README.fa.md) | [filmoth.amiralibg.xyz](https://filmoth.amiralibg.xyz)
 
-</div>
+**Your website, now a major motion picture.**
 
 ```
 npx filmoth yoursite.com
 ```
 
-![پنجره‌ی مرورگر با نوار آدرس. یه شاپرک پشمالو روش نشسته و توی پنجره یه فیلم معرفی پخش می‌شه.](https://raw.githubusercontent.com/amiralibg/filmoth/main/docs/page.webp)
+![A browser window with an address bar. A fluffy moth sits on it while a launch film plays underneath.](https://raw.githubusercontent.com/amiralibg/filmoth/main/docs/page.webp)
 
-<div dir="rtl">
+Shapur, a moth, opens your site in Chrome on your computer and cuts a launch film in your own fonts, colours and words. It has music, runs at 60 frames a second and takes two or three minutes to make. There is no account and nothing is uploaded.
 
-شاپور یه شاپرک فیلم‌سازه. سایتت رو توی کروم کامپیوتر خودت باز می‌کنه و با فونت، رنگ و جمله‌های خود سایت یه فیلم معرفی می‌سازه. فیلم موسیقی داره، ۶۰ فریم در ثانیه‌ست و ساختنش دو سه دقیقه طول می‌کشه. رایگانه، ثبت‌نام نمی‌خواد و چیزی آپلود نمی‌شه.
+You need Node 20 and Google Chrome. If ffmpeg is installed he uses it.
 
-به Node نسخه‌ی ۲۰ به بالا و گوگل کروم احتیاج داری. اگه ffmpeg داشته باشی ازش استفاده می‌کنه.
+The page, the cutting room and the terminal messages are in Persian. The films are in the language of the site, whatever that is.
 
-## اتاق تدوین
+## The cutting room
 
-فیلم‌برداری که تموم شد، اتاق تدوین توی مرورگرت باز می‌شه. سبک، نوشته‌ها، ترتیب صحنه‌ها، رنگ‌ها و موسیقی رو عوض کن و آخرش یه فایل MP4 بگیر.
+When the filming is done, an editor opens in your browser. Switch the style, change the words, drag scenes around, swap the colours or the music, then save an MP4.
 
-![اتاق تدوین. سبک‌ها یه طرف، فیلم وسط، صحنه‌ها پایین.](https://raw.githubusercontent.com/amiralibg/filmoth/main/docs/app.webp)
+![The cutting room: styles on one side, the film in the middle, a timeline below](https://raw.githubusercontent.com/amiralibg/filmoth/main/docs/app.webp)
 
-## چهار سبک
+## Four styles
 
-گیشه‌ای، آروم، کمیک و نیمه‌شب. هر چهارتا از یه فیلم‌برداری ساخته می‌شن.
+Blockbuster, quiet, comic and midnight, all from the same footage.
 
-![یه سایت توی چهار سبک](https://raw.githubusercontent.com/amiralibg/filmoth/main/docs/styles.webp)
+![One site in four styles](https://raw.githubusercontent.com/amiralibg/filmoth/main/docs/styles.webp)
 
-## دستورها
-
-فیلم می‌گیره و اتاق تدوین رو باز می‌کنه:
-
-</div>
+## Commands
 
 ```
-filmoth yoursite.com
+filmoth yoursite.com                       film it, then open the cutting room
+filmoth yoursite.com --style comic         blockbuster, quiet, comic, midnight or all
+filmoth yoursite.com --quick               straight to an MP4
+filmoth yoursite.com --quick --format all  wide, tall and square
+filmoth localhost:3000                     works on a site that is not live yet
+filmoth render filmoth/yoursite.com        render again after editing film.json
+filmoth --help                             everything else
 ```
 
-<div dir="rtl">
+## Good to know
 
-سبک رو خودت انتخاب می‌کنی:
+- He never submits a form. He closes the cookie box, scrolls, hovers over your main button and may type an example in a search field.
+- The music is computed for each site, so there are no samples to license.
+- The words are set in your site's own font. Check that your font licence covers video.
+- He cannot film pages behind a login or sites that turn robots away. A page with no headline and no pictures makes a dull film.
+- The last card says "made with filmoth" in small letters. `--no-credit` removes it.
+- Tested on macOS. Windows and Linux should work and need testers.
+- If Persian letters come out backwards in your terminal, set `FILMOTH_RTL=terminal` before the command.
 
-</div>
-
-```
-filmoth yoursite.com --style blockbuster
-filmoth yoursite.com --style quiet
-filmoth yoursite.com --style comic
-filmoth yoursite.com --style midnight
-filmoth yoursite.com --style all
-```
-
-<div dir="rtl">
-
-بدون اتاق تدوین، یه‌راست فایل رو می‌سازه. دومی هر سه قاب افقی، عمودی و مربع رو می‌ده:
-
-</div>
-
-```
-filmoth yoursite.com --quick
-filmoth yoursite.com --quick --format all
-```
-
-<div dir="rtl">
-
-از سایتی که هنوز منتشر نشده هم فیلم می‌گیره:
-
-</div>
-
-```
-filmoth localhost:3000
-```
-
-<div dir="rtl">
-
-بعد از ویرایش film.json دوباره فیلم رو می‌سازه:
-
-</div>
-
-```
-filmoth render filmoth/yoursite.com
-```
-
-<div dir="rtl">
-
-بقیه‌ی گزینه‌ها:
-
-</div>
-
-```
-filmoth --help
-```
-
-<div dir="rtl">
-
-## خوبه بدونی
-
-- شاپور هیچ فرمی رو نمی‌فرسته. پیام کوکی رو می‌بنده، اسکرول می‌کنه، موس رو می‌بره روی دکمه‌ی اصلی و شاید توی جست‌وجو یه چیزی بنویسه.
-- آهنگ هر سایت از صفر ساخته می‌شه و هیچ صدای آماده‌ای توش نیست که مجوز بخواد.
-- نوشته‌ها با فونت سایت خودته. ببین مجوز فونتت ویدیو رو هم شامل می‌شه یا نه.
-- از صفحه‌هایی که لاگین می‌خوان و سایت‌هایی که ربات‌ها رو راه نمی‌دن نمی‌تونه فیلم بگیره. صفحه‌ی بدون تیتر و عکس هم فیلم جالبی نمی‌شه.
-- آخر فیلم ریز می‌نویسه با filmoth ساخته شده. با گزینه‌ی `--no-credit` پاک می‌شه.
-- روی مک امتحان شده. روی ویندوز و لینوکس هم باید کار کنه، ولی هنوز کسی امتحانش نکرده.
-- اگه نوشته‌های فارسی توی ترمینالت برعکس بود، اینجوری بزن:
-
-</div>
-
-```
-FILMOTH_RTL=terminal npx filmoth yoursite.com
-```
-
-<div dir="rtl">
-
-توی PowerShell اول این رو بزن:
-
-</div>
-
-```
-$env:FILMOTH_RTL="terminal"
-```
-
-<div dir="rtl">
-
-کد و گزارش مشکل: [github.com/amiralibg/filmoth](https://github.com/amiralibg/filmoth)
-
-مجوز MIT
-
-</div>
+Source and issues: [github.com/amiralibg/filmoth](https://github.com/amiralibg/filmoth). MIT.
