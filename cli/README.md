@@ -43,7 +43,7 @@ filmoth --help                             everything else
 ## Good to know
 
 - He never submits a form. He closes the cookie box, scrolls, hovers over your main button and may type an example in a search field.
-- The music is computed for each site, so there are no samples to license.
+- There are eight pieces of music, all by named musicians who released them under CC0, so you can use your film anywhere, commercially too, with no credit. [Who made them and where they come from](https://github.com/amiralibg/filmoth/blob/main/cli/music/SOURCES.md). Now and then somebody files a false claim on free music. If that happens to you, that page is your answer.
 - The words are set in your site's own font. Check that your font licence covers video.
 - He cannot film pages behind a login or sites that turn robots away. A page with no headline and no pictures makes a dull film.
 - The last card says "made with filmoth" in small letters. `--no-credit` removes it.

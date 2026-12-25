@@ -1,7 +1,7 @@
 [
- { "id": "bun", "name": "Bun", "host": "bun.sh", "style": "کمیک", "seconds": 26, "accent": "#ff1f8f", "on": "#ffffff" },
+ { "id": "bun", "name": "Bun", "host": "bun.sh", "style": "کمیک", "seconds": 31, "accent": "#ff1f8f", "on": "#ffffff" },
  { "id": "pofaki", "name": "پفکی", "host": "pofaki.amiralibg.xyz", "style": "گیشه‌ای", "seconds": 25, "accent": "#e8312a", "on": "#ffffff" },
- { "id": "unstream", "name": "آنستریم", "host": "unstream.amiralibg.xyz", "style": "آروم", "seconds": 26, "accent": "#4f7f06", "on": "#ffffff" },
- { "id": "ghostty", "name": "Ghostty", "host": "ghostty.org", "style": "نیمه‌شب", "seconds": 22, "accent": "#3551f3", "on": "#ffffff" },
- { "id": "wake", "name": "Wake", "host": "wake.amiralibg.xyz", "style": "گیشه‌ای", "seconds": 26, "accent": "#2a44f0", "on": "#ffffff" }
+ { "id": "unstream", "name": "آنستریم", "host": "unstream.amiralibg.xyz", "style": "آروم", "seconds": 23, "accent": "#4f7f06", "on": "#ffffff" },
+ { "id": "ghostty", "name": "Ghostty", "host": "ghostty.org", "style": "نیمه‌شب", "seconds": 19, "accent": "#3551f3", "on": "#ffffff" },
+ { "id": "wake", "name": "Wake", "host": "wake.amiralibg.xyz", "style": "گیشه‌ای", "seconds": 28, "accent": "#2a44f0", "on": "#ffffff" }
 ]

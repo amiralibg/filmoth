@@ -82,7 +82,7 @@ export function direct(scouted, opt = {}) {
   if (!scenes.some((s) => s.type === 'statement') && statement) scenes.splice(2, 0, { id: id(), type: 'statement', beats: 6, on: false, text: statement });
 
   const film = {
-    made: 'filmoth', version: 1, url: scouted.url, host, brand, format: opt.format || 'wide', fps: 60, bpm: 120, music: opt.music || (dark ? 'night' : 'day'), credit: true,
+    made: 'filmoth', version: 1, url: scouted.url, host, brand, format: opt.format || 'wide', fps: 60, bpm: 120, music: 'funk', credit: true,
     colors: { accent: hex(accent), onAccent: hex(onAccent), bg: hex(bg), fg: hex(fg) },
     type: { head: info.main, em: info.em, body: info.body, mono: info.mono, cta: info.cta }, dir: info.dir, lang: info.lang, faces: scouted.fonts, logo: scouted.logo || null, shots, scenes,
   };

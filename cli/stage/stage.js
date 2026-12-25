@@ -1,3 +1,4 @@
+import { TRACKS } from './tracks.js';
 // The stage. Builds every scene of a film once, then at(t) puts the whole picture where it should be at second t.
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const out = (x, p = 4) => 1 - (1 - clamp(x)) ** p, into = (x, p = 3) => clamp(x) ** p;
@@ -17,13 +18,17 @@ const bitmaps = new Map();
 const bitmap = (u) => { if (!bitmaps.has(u)) bitmaps.set(u, fetch(u).then((r) => r.blob()).then((b) => createImageBitmap(b, { resizeWidth: 1100, resizeQuality: 'medium' }))); return bitmaps.get(u); };
 export const forget = () => bitmaps.clear();
 export const SIZES = { wide: [1920, 1080], tall: [1080, 1920], square: [1080, 1080] };
-export const timeline = (film) => { const b = 60 / film.bpm; let t = 0; return film.scenes.filter((s) => s.on).map((s) => { const r = { ...s, start: t, len: s.beats * b }; t += r.len; return r; }); };
+const OLD = { day: 'funk', toy: 'brass', night: 'jazz', soft: 'piano' }; // films saved by 0.1
+// Scenes are counted in beats, and the recording sets the tempo. Most music keeps strict time. A pianist does not, so their recording brings its own list of beats and the cuts follow it.
+export const trackOf = (film) => TRACKS[OLD[film.music] || film.music], tempoOf = (film) => trackOf(film)?.bpm || film.bpm;
+const clockOf = (film) => { const b = 60 / tempoOf(film), own = trackOf(film)?.beats; return (k) => (!own ? k * b : k < own.length ? own[k] : own.at(-1) + (k - own.length + 1) * b); };
+export const timeline = (film) => { const at = clockOf(film); let k = 0; return film.scenes.filter((s) => s.on).map((s) => { const r = { ...s, start: at(k), len: at(k + s.beats) - at(k) }; k += s.beats; return r; }); };
 export const lengthOf = (film) => timeline(film).reduce((a, s) => a + s.len, 0);
 
 const MOTH = '<svg viewBox="0 0 64 44" fill="currentColor"><path d="M30 14C24 6 12 1 2 2c-1 8 2 17 9 21-3 5-1 13 6 17 6-1 10-6 12-12zM34 14C40 6 52 1 62 2c1 8-2 17-9 21 3 5 1 13-6 17-6-1-10-6-12-12z"/><path d="M29 13c0-4 6-4 6 0l1 20c0 5-8 5-8 0zM29 9 22 1l-2 1 7 9zM35 9l7-8 2 1-7 9z"/></svg>';
 
 export async function build(film, { base = '', preview = false, root = document.getElementById('stage') } = {}) {
-  const [W, H] = SIZES[film.format] || SIZES.wide, wide = W > H, tall = H > W, U = Math.min(W, H) / 1080, beat = 60 / film.bpm;
+  const [W, H] = SIZES[film.format] || SIZES.wide, wide = W > H, tall = H > W, U = Math.min(W, H) / 1080, beat = 60 / tempoOf(film);
   const mine = (root.build = {}); root.innerHTML = ''; root.dataset.style = film.style || 'bold'; Object.assign(root.style, { width: W + 'px', height: H + 'px' });
   const C = Object.fromEntries(Object.entries(film.colors).map(([k, v]) => [k, rgb(v)])), url = (s) => base + s;
   const ink = (bg) => (far(bg, C.accent) < 12 && ratio(C.onAccent, bg) > 2.6 ? C.onAccent : ratio(bg, C.fg) > 5 ? C.fg : ratio(bg, [255, 255, 255]) > ratio(bg, [17, 17, 19]) ? [255, 255, 255] : [17, 17, 19]);

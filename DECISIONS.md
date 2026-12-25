@@ -25,9 +25,16 @@ We use the Chrome that is already installed, so there is no browser download. ff
 
 A screenshot takes about 50 ms, so filming a moving page in real time stutters. `src/clock.js` replaces the page's timers, animation frames, dates and CSS animations with a clock that moves one frame at a time.
 
-## Music is computed
+## Real recordings, not computed music (2026-12-25)
 
-`src/score.js` writes the drums, bass, tune and effects from arithmetic. There are no samples, so there is no licence to clear and no claim on the video. The site's address seeds the key and the tune. Every cut lands on a beat because scene lengths are counted in beats.
+The first version wrote its own music from arithmetic. It cleared every licence question and it sounded like a machine. Now there are eight recordings, two for each style, and any of them can go with any style.
+
+- **Licence.** A track ships inside a public npm package and ends up in other people's adverts, so only CC0 will do. Most "free music" sites forbid handing out the file itself. `cli/music/SOURCES.md` lists the maker, the source and the terms of each one.
+- **No AI music.** Every track was published before 2021. Later additions to the same free libraries were left out, because nobody can tell any more.
+- **Cut to the beat.** The recording sets the film's tempo. `dev/pack-music.mjs` holds its measured beat, the bar the band comes in on and the bar its ending starts on. `src/score.js` starts the tape so that the band comes in on the first shot of the site, and cuts to the real ending on the last card.
+- **The pianist keeps their own time.** The Bach recording speeds up and slows down as people do, so the film follows a list of the beats that were actually played.
+- **Hands, not effects.** The computed whooshes and booms are gone. Typing and clicks are recordings of a keyboard and a mouse.
+- **Cost.** The package grew from 0.4 to about 9 MB. Loading music later from a server would have been smaller and would have broken the promise that the only site it opens is yours.
 
 ## Fonts: one open question
 

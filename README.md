@@ -43,7 +43,7 @@ filmoth --help                             everything else
 ## Good to know
 
 - He never submits a form. He closes the cookie box, scrolls, hovers over your main button and may type an example in a search field.
-- The music is computed for each site, so there are no samples to license.
+- There are eight pieces of music, all by named musicians who released them under CC0, so you can use your film anywhere, commercially too, with no credit. [Who made them and where they come from](cli/music/SOURCES.md). Now and then somebody files a false claim on free music. If that happens to you, that page is your answer.
 - The words are set in your site's own font. Check that your font licence covers video.
 - He cannot film pages behind a login or sites that turn robots away. A page with no headline and no pictures makes a dull film.
 - The last card says "made with filmoth" in small letters. `--no-credit` removes it.
@@ -55,7 +55,7 @@ filmoth --help                             everything else
 - `cli/src/scout.js` visits the site and brings back words, fonts, colours, sections and live footage.
 - `cli/src/direct.js` turns that into a shot list, saved as `film.json`.
 - `cli/stage/` draws any moment of the film as a web page. The preview and the final render both use it. `styles.js` holds the four styles.
-- `cli/src/score.js` writes the music.
+- `cli/src/score.js` lays a recording under the film. `cli/music/` holds the recordings.
 - `cli/src/render.js` photographs every frame and makes the MP4.
 - `cli/studio/` is the cutting room, and `site/` is the landing page.
 - `art/` models the moth in Blender and packs his frames.
