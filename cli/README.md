@@ -10,7 +10,7 @@ npx filmoth yoursite.com
 
 ![A browser window with an address bar. A fluffy moth sits on it while a launch film plays underneath.](https://raw.githubusercontent.com/amiralibg/filmoth/main/docs/page.webp)
 
-Shapur, a moth, opens your site in Chrome on your computer and cuts a launch film in your own fonts, colours and words. It has music, runs at 60 frames a second and takes two or three minutes to make. There is no account and nothing is uploaded.
+Shapur, a moth, opens your site in Chrome on your computer and cuts a launch film in your own fonts, colours and words. It has music, runs at 60 frames a second and takes two or three minutes to make. There is no account, nothing is uploaded and no AI is involved: fixed rules turn what is on the page into a shot list.
 
 You need Node 20 and Google Chrome. If ffmpeg is installed he uses it.
 
